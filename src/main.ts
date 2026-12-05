@@ -1,14 +1,12 @@
 import './assets/main.css'
 
 import { createApp } from 'vue'
-import { createUnhead, headSymbol } from '@unhead/vue'
+import { createHead } from '@unhead/vue/client'
 import App from './App.vue'
 import router from './router'
 
 const app = createApp(App)
 app.use(router)
-
-const head = createUnhead(() => undefined, { document })
-app.provide(headSymbol, head)
+app.use(createHead())
 
 app.mount('#app')

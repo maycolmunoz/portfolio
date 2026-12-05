@@ -10,18 +10,18 @@ import { categoryBadges } from '@/lib/stickers'
       :key="category.title"
       class="space-y-4"
     >
-      <h3
+      <h2
         class="font-display text-2xl md:text-3xl border-b-2 border-carbon pb-2 flex items-center gap-3"
       >
         <span
           class="sticker size-7 grid place-items-center shrink-0 font-mono text-xs font-bold"
-          :class="categoryBadges[categoryIndex % categoryBadges.length]"
+          :class="categoryBadges[categoryIndex] ?? categoryBadges[0]"
           aria-hidden="true"
         >
           {{ String(categoryIndex + 1).padStart(2, '0') }}
         </span>
         {{ category.title }}
-      </h3>
+      </h2>
 
       <div class="flex flex-wrap gap-2">
         <div

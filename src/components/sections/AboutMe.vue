@@ -33,7 +33,7 @@ const handleAvatarError = () => {
           class="size-20 md:size-24 object-cover rounded-full border-2 border-carbon grayscale shrink-0"
           :src="personalInfo.avatar"
           :alt="personalInfo.name + ' ' + personalInfo.lastName"
-          loading="lazy"
+          fetchpriority="high"
           @error="handleAvatarError"
         />
         <div
@@ -43,10 +43,12 @@ const handleAvatarError = () => {
           <IconUserCircle class="size-10 md:size-12" />
         </div>
         <div class="min-w-0 flex-1">
-          <h2 class="font-display text-4xl sm:text-5xl uppercase text-carbon leading-[1.05] tracking-normal">
+          <h1
+            class="font-display text-4xl sm:text-5xl uppercase text-carbon leading-[1.05] tracking-normal"
+          >
             <span class="block">{{ personalInfo.name }}</span>
             <span class="block mt-1">{{ personalInfo.lastName }}</span>
-          </h2>
+          </h1>
         </div>
       </div>
 

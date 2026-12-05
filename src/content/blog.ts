@@ -1,57 +1,22 @@
-export interface BlogPostMeta {
-  slug: string
-  title: string
-  date: string
-  tags: string[]
-  excerpt: string
-}
+import { blogPosts, sortedBlogPosts, type BlogPostMeta } from './blog-meta'
 
-const rawModules = import.meta.glob('../content/blog/*.md', {
+export { blogPosts, sortedBlogPosts }
+export type { BlogPostMeta } from './blog-meta'
+
+const rawModules = import.meta.glob('./blog/*.md', {
   eager: true,
   query: '?raw',
   import: 'default',
 }) as Record<string, string>
 
-export const blogPosts: BlogPostMeta[] = [
-  {
-    slug: 'multiples-cuentas-github',
-    title: 'Múltiples cuentas de GitHub con SSH (Linux)',
-    date: '2026-04-20',
-    tags: ['GitHub', 'SSH', 'Linux', 'Git'],
-    excerpt:
-      'Configurar múltiples cuentas de GitHub mediante SSH para separar entornos personales y profesionales desde la misma máquina.',
-  },
-  {
-    slug: 'dns-sitios-no-cargan',
-    title: 'Solución DNS: sitios que no cargan',
-    date: '2026-06-08',
-    tags: ['DNS', 'Redes', 'Privacidad', 'Navegadores'],
-    excerpt:
-      'Guía para solucionar errores de resolución DNS como DNS_PROBE_POSSIBLE activando DNS-over-HTTPS en Firefox, Chrome, Chromium y Brave.',
-  },
-  {
-    slug: 'despliegue-infinityfree',
-    title: 'Despliegue de Laravel en InfinityFree',
-    date: '2025-11-20',
-    tags: ['Laravel', 'InfinityFree', 'Despliegue', 'FTP'],
-    excerpt:
-      'Publica tu proyecto Laravel en hosting compartido: preparación de archivos, base de datos, subida por FTP con FileZilla y configuración del .htaccess.',
-  },
-  {
-    slug: 'permisos-moonshine',
-    title: 'Permisos en MoonShine',
-    date: '2025-09-24',
-    tags: ['MoonShine', 'Laravel', 'Permisos', 'Roles'],
-    excerpt:
-      'Instalación y configuración de permisos basados en roles en MoonShine usando el paquete sweet1s/moonshine-roles-permissions.',
-  },
-]
+export const blogSlugs = Object.keys(rawModules).map((path) =>
+  path.slice('./blog/'.length, -'.md'.length),
+)
 
 export function getPost(slug: string): BlogPostMeta | undefined {
-  return blogPosts.find((p) => p.slug === slug)
+  return blogPosts.find((post) => post.slug === slug)
 }
 
 export function getPostContent(slug: string): string | null {
-  const key = Object.keys(rawModules).find((k) => k.includes(`/${slug}.md`))
-  return key ? (rawModules[key] ?? null) : null
+  return rawModules[`./blog/${slug}.md`] ?? null
 }

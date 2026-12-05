@@ -1,35 +1,20 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { IconArticle, IconArrowRight } from '@tabler/icons-vue'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { blogPosts } from '@/content/blog'
+import { sortedBlogPosts } from '@/content/blog'
+import { site } from '@/content/site'
+import { formatDate } from '@/lib/date'
 
-usePageMeta('blog | mmunoz', 'Artículos', { path: 'blog' })
-
-const posts = computed(() =>
-  [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
-)
-
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('es-ES', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
+usePageMeta(`Blog | ${site.name}`, 'Artículos sobre Laravel, Vue, Linux y desarrollo web.', {
+  path: 'blog',
+})
 </script>
 
 <template>
   <div class="bg-console-canvas py-10 min-h-screen">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
       <header class="mb-10">
-        <RouterLink
-          to="/"
-          class="inline-flex items-center gap-1.5 text-sm mb-4 pill hover:bg-carbon hover:text-paper-white"
-        >
-          ← Volver al portfolio
-        </RouterLink>
         <div>
           <div class="flex items-center gap-3 mb-2">
             <span
@@ -44,7 +29,7 @@ function formatDate(dateStr: string): string {
       </header>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article v-for="(post, index) in posts" :key="post.slug" class="card p-4 md:p-5">
+        <article v-for="(post, index) in sortedBlogPosts" :key="post.slug" class="card p-4 md:p-5">
           <RouterLink :to="`/blog/${post.slug}`" class="block space-y-3">
             <div class="flex items-start gap-3">
               <span

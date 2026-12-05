@@ -1,26 +1,45 @@
+import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 import { useHead } from '@unhead/vue'
+import { site } from '@/content/site'
 
-const SITE_URL = 'https://mmunoz.netlify.app/'
+type PageType = 'website' | 'article'
 
 export function usePageMeta(
-  title: string,
-  description: string,
-  options?: { path?: string; image?: string },
+  title: MaybeRefOrGetter<string>,
+  description: MaybeRefOrGetter<string>,
+  options?: {
+    path?: MaybeRefOrGetter<string | undefined>
+    noindex?: MaybeRefOrGetter<boolean>
+    type?: MaybeRefOrGetter<PageType>
+  },
 ) {
-  const url = options?.path ? `${SITE_URL}${options.path}` : SITE_URL
-  const image = options?.image ?? 'https://github.com/maycolmunoz.png?size=400'
+  const pageTitle = computed(() => toValue(title))
+  const pageDescription = computed(() => toValue(description))
+  const path = computed(() => toValue(options?.path))
+  const noindex = computed(() => toValue(options?.noindex) ?? false)
+  const type = computed(() => toValue(options?.type) ?? 'website')
+  const url = computed(() => (path.value ? new URL(path.value, site.url).href : `${site.url}/`))
+
   useHead({
-    title,
+    title: pageTitle,
     meta: [
-      { name: 'description', content: description },
-      { property: 'og:title', content: title },
-      { property: 'og:description', content: description },
+      { name: 'description', content: pageDescription },
+      {
+        name: 'robots',
+        content: computed(() => (noindex.value ? 'noindex, nofollow' : 'index, follow')),
+      },
+      { property: 'og:type', content: type },
+      { property: 'og:title', content: pageTitle },
+      { property: 'og:description', content: pageDescription },
       { property: 'og:url', content: url },
-      { property: 'og:image', content: image },
-      { name: 'twitter:title', content: title },
-      { name: 'twitter:description', content: description },
-      { name: 'twitter:image', content: image },
+      { property: 'og:image', content: site.image },
+      { property: 'og:locale', content: site.locale },
+      { property: 'og:site_name', content: site.name },
+      { name: 'twitter:card', content: site.twitterCard },
+      { name: 'twitter:title', content: pageTitle },
+      { name: 'twitter:description', content: pageDescription },
+      { name: 'twitter:image', content: site.image },
     ],
-    ...(options?.path ? { link: [{ rel: 'canonical', href: url }] } : {}),
+    link: () => (noindex.value ? [] : [{ rel: 'canonical', href: url.value }]),
   })
 }

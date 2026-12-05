@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
-import { IconArticle, IconArrowRight, IconArrowUpRight, IconFileCvFilled } from '@tabler/icons-vue'
+import { IconArrowUpRight, IconFileCvFilled } from '@tabler/icons-vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { contacts } from '@/content/portfolio'
+import { site } from '@/content/site'
 import AboutMe from '@/components/sections/AboutMe.vue'
 import Stack from '@/components/sections/Stack.vue'
 import Projects from '@/components/sections/Projects.vue'
@@ -12,28 +12,35 @@ import Experience from '@/components/sections/Experience.vue'
 
 defineOptions({ name: 'home' })
 
-usePageMeta(
-  'portafolio | mmunoz',
-  'Desarrollador full-stack enfocado en el ecosistema TALL (Laravel, Livewire, Alpine, Tailwind). Paneles de administración, SaaS, APIs REST y proyectos open source.',
-)
-
-const activeTab = ref('stack')
+usePageMeta(site.title, site.description)
 
 const tabs = [
   { id: 'stack', label: 'Stack' },
   { id: 'experience', label: 'Experiencia' },
   { id: 'projects', label: 'Proyectos' },
   { id: 'education', label: 'Educación' },
-]
+] as const
+
+type TabId = (typeof tabs)[number]['id']
+
+const activeTab = ref<TabId>('stack')
+
+function selectTab(tab: (typeof tabs)[number] | undefined) {
+  if (!tab) return
+  activeTab.value = tab.id
+  document.getElementById(`tab-${tab.id}`)?.focus()
+}
 
 function onTabKeydown(event: KeyboardEvent, index: number) {
+  if (event.key === 'Home' || event.key === 'End') {
+    event.preventDefault()
+    selectTab(event.key === 'Home' ? tabs[0] : tabs[tabs.length - 1])
+    return
+  }
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
   event.preventDefault()
   const delta = event.key === 'ArrowRight' ? 1 : -1
-  const next = tabs[(index + delta + tabs.length) % tabs.length]
-  if (!next) return
-  activeTab.value = next.id
-  document.getElementById(`tab-${next.id}`)?.focus()
+  selectTab(tabs[(index + delta + tabs.length) % tabs.length])
 }
 </script>
 
@@ -56,26 +63,11 @@ function onTabKeydown(event: KeyboardEvent, index: number) {
             <IconFileCvFilled class="size-6" />
           </span>
           <div class="min-w-0 flex-1">
-            <h3 class="font-display text-2xl">Currículum</h3>
+            <h2 class="font-display text-2xl">Currículum</h2>
             <p class="text-sm text-carbon/70 truncate">PDF · una página</p>
           </div>
           <IconArrowUpRight class="size-5 shrink-0" />
         </a>
-
-        <RouterLink
-          to="/blog"
-          class="card p-5 md:p-6 flex items-center gap-4 hover:bg-surface-muted"
-          aria-label="Blog"
-        >
-          <span class="sticker bg-carbon text-paper-white size-12 grid place-items-center shrink-0">
-            <IconArticle class="size-6" />
-          </span>
-          <div class="min-w-0 flex-1">
-            <h3 class="font-display text-2xl">Blog</h3>
-            <p class="text-sm text-carbon/70 truncate">Artículos y apuntes</p>
-          </div>
-          <IconArrowRight class="size-5 shrink-0" />
-        </RouterLink>
       </div>
     </aside>
 
@@ -87,7 +79,7 @@ function onTabKeydown(event: KeyboardEvent, index: number) {
           :key="tab.id"
           role="tab"
           :aria-selected="activeTab === tab.id"
-          :aria-controls="`panel-${tab.id}`"
+          aria-controls="panel"
           :tabindex="activeTab === tab.id ? 0 : -1"
           @click="activeTab = tab.id"
           @keydown="onTabKeydown($event, index)"
@@ -103,9 +95,10 @@ function onTabKeydown(event: KeyboardEvent, index: number) {
       </div>
 
       <div
-        :id="`panel-${activeTab}`"
+        id="panel"
         role="tabpanel"
         :aria-labelledby="`tab-${activeTab}`"
+        tabindex="0"
         class="card rounded-card-lg p-6 md:p-10 overflow-y-auto h-[70vh] min-h-[420px]"
       >
         <Stack v-show="activeTab === 'stack'" />

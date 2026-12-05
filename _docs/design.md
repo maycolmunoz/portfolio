@@ -15,9 +15,6 @@ This design system strips away all candy colors, playful tilts, and bouncy anima
 | Paper White | `#ffffff` | `--color-paper-white` | Card backgrounds, pill buttons, high-contrast text on dark surfaces |
 | Console Canvas | `#e5e5e5` | `--color-console-canvas` | Main page ground and app chassis (matte neutral concrete/paper for high card contrast) |
 | Surface Muted | `#dcdcdc` | `--color-surface-muted` | Secondary trims, table headers, blockquote background, tag pills |
-| Concrete Gray | `#d4d4d4` | `--color-concrete-gray` | Dividers, neutral accents |
-| Soft Mist | `#f0f0f0` | `--color-soft-mist` | Subtle hover surfaces |
-| System Slate | `#52525b` | `--color-system-slate` | Muted secondary text, metadata |
 
 ### Dark Mode
 
@@ -29,9 +26,6 @@ Toggled by adding/removing `.dark` on `<html>` (see `src/composables/useTheme.ts
 | `--color-paper-white` (surface) | `#ffffff` | `#171717` |
 | `--color-console-canvas` (ground) | `#e5e5e5` | `#0a0a0a` |
 | `--color-surface-muted` | `#dcdcdc` | `#262626` |
-| `--color-concrete-gray` | `#d4d4d4` | `#333333` |
-| `--color-soft-mist` | `#f0f0f0` | `#1f1f1f` |
-| `--color-system-slate` | `#52525b` | `#a1a1aa` |
 
 The `.dark` block is unlayered, so it wins over `@layer theme`'s `:root`. Code blocks (`.blog-content pre`) stay black/white in both themes.
 
@@ -79,7 +73,7 @@ High-contrast pill with `2px solid #000000` outline. Normal state: #ffffff backg
 Solid black (#000000) background, white (#ffffff) text, `2px solid #000000` outline, and `3px 3px 0px 0px #000000` hard shadow. On click (`:active`), shifts 2px down and right to give tactile physical switch feedback.
 
 ### Theme Toggle (`ThemeToggle.vue`)
-Icon-only circular `.btn` (40px, `p-0`), fixed top-right below the Google Translate widget. Sun in light mode, moon in dark; `aria-label` and `title` announce the target theme.
+Icon-only circular `.btn` (40px, `p-0`), fixed top-right. Sun in light mode, moon in dark; `aria-label` and `title` announce the target theme.
 
 ### Technical Badge (.sticker)
 Orthogonal (0deg rotation), sharp `2px solid #000000` border, #000000 fill with #ffffff text (or #ededed fill). No tilt, no wobble.
@@ -110,9 +104,6 @@ Pure black (#000000) terminal window with white (#ffffff) monospace font, bounde
   --color-paper-white: #ffffff;
   --color-console-canvas: #e5e5e5;
   --color-surface-muted: #dcdcdc;
-  --color-concrete-gray: #d4d4d4;
-  --color-soft-mist: #f0f0f0;
-  --color-system-slate: #52525b;
 
   --font-display: 'Anton', 'Arial Narrow', sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -128,8 +119,5 @@ Pure black (#000000) terminal window with white (#ffffff) monospace font, bounde
   --color-paper-white: #171717;
   --color-console-canvas: #0a0a0a;
   --color-surface-muted: #262626;
-  --color-concrete-gray: #333333;
-  --color-soft-mist: #1f1f1f;
-  --color-system-slate: #a1a1aa;
 }
 ```

@@ -23,7 +23,7 @@ import { projects } from '@/content/portfolio'
             <IconMoonStars class="size-12" />
           </div>
           <span
-            v-if="project.stars && project.stars > 0"
+            v-if="project.stars > 0"
             class="sticker rounded-full bg-carbon text-paper-white absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 label font-mono"
             :title="`${project.stars} estrellas en GitHub`"
           >
@@ -33,7 +33,7 @@ import { projects } from '@/content/portfolio'
         </div>
 
         <div class="space-y-3">
-          <h3 class="font-display text-2xl">{{ project.title }}</h3>
+          <h2 class="font-display text-2xl">{{ project.title }}</h2>
 
           <div class="flex flex-wrap gap-2">
             <span
@@ -51,7 +51,6 @@ import { projects } from '@/content/portfolio'
 
           <div class="flex flex-wrap gap-2 pt-1">
             <a
-              v-if="project.repository"
               :href="project.repository"
               target="_blank"
               rel="noopener noreferrer"

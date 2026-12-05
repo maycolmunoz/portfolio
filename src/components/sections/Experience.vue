@@ -8,7 +8,7 @@ import { experience } from '@/content/portfolio'
     <div v-for="(item, index) in experience" :key="index" class="card p-5 md:p-6">
       <div class="space-y-4">
         <div class="flex flex-wrap items-center gap-3">
-          <h3 class="font-display text-2xl md:text-3xl">{{ item.company }}</h3>
+          <h2 class="font-display text-2xl md:text-3xl">{{ item.company }}</h2>
           <span class="pill bg-surface-muted text-carbon font-mono text-xs">
             {{ item.period }}
           </span>

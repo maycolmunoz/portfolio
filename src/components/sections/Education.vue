@@ -14,7 +14,7 @@ import { education } from '@/content/portfolio'
           >
             {{ index + 1 }}
           </span>
-          <h3 class="font-display text-2xl">{{ item.title }}</h3>
+          <h2 class="font-display text-2xl">{{ item.title }}</h2>
         </div>
 
         <p class="text-base leading-relaxed text-carbon/75 max-w-2xl">

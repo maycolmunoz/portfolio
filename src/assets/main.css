@@ -6,25 +6,6 @@
   --color-paper-white: #ffffff;
   --color-console-canvas: #e5e5e5;
   --color-surface-muted: #dcdcdc;
-  --color-concrete-gray: #d4d4d4;
-  --color-soft-mist: #f0f0f0;
-
-  /* Pure monochrome palette */
-  --color-terminal-green: #000000;
-  --color-database-blue: #000000;
-  --color-server-amber: #000000;
-  --color-engine-crimson: #000000;
-  --color-auth-indigo: #000000;
-  --color-system-slate: #52525b;
-
-  /* Backward compatibility aliases */
-  --color-sky-wash: #e5e5e5;
-  --color-lavender: #dcdcdc;
-  --color-electric-blue: #000000;
-  --color-mint-pop: #000000;
-  --color-sunburst: #000000;
-  --color-ember: #000000;
-  --color-voltage-violet: #000000;
 
   --font-display: 'Anton', 'Arial Narrow', sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -43,9 +24,6 @@
   --color-paper-white: #171717;
   --color-console-canvas: #0a0a0a;
   --color-surface-muted: #262626;
-  --color-concrete-gray: #333333;
-  --color-soft-mist: #1f1f1f;
-  --color-system-slate: #a1a1aa;
 }
 
 @layer base {
@@ -57,7 +35,6 @@
     color: var(--color-carbon);
     font-family: var(--font-body);
     letter-spacing: -0.01em;
-    top: 0 !important;
   }
   h1,
   h2,
@@ -141,10 +118,6 @@
   .dark .btn:hover {
     background-color: #d4d4d4;
   }
-  .btn-sm {
-    padding: 0.375rem 0.875rem;
-    font-size: 0.875rem;
-  }
   .btn:active {
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0px 0px var(--color-carbon);
@@ -156,23 +129,6 @@
     letter-spacing: 0.032em;
     text-transform: uppercase;
   }
-}
-
-/* Google Translate Widget (hidden; controlled via LanguageToggle.vue) */
-#google_translate_element {
-  position: fixed;
-  left: -9999px;
-  top: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.goog-te-banner-frame.skiptranslate,
-iframe.VIpgJd-ZVi9od-ORHb-OEVmcd {
-  display: none !important;
 }
 
 /* Blog content styles — Neo-brutalist */

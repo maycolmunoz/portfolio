@@ -25,24 +25,24 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 
 ## Project Setup
 
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
+Requires Node `^22.12.0 || ^24.0.0 || >=26.0.0` and pnpm.
 
 ```sh
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+## Scripts
 
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+| Command | Description |
+| --- | --- |
+| `pnpm run dev` | Development server |
+| `pnpm run build` | Type-check and production build |
+| `pnpm run preview` | Preview the production build |
+| `pnpm run type-check` | `vue-tsc --build` |
+| `pnpm run lint` | Run oxlint and ESLint without fixing |
+| `pnpm run lint:fix` | Run both linters with `--fix` |
+| `pnpm test` | Run the Vitest suite |
+| `pnpm run format` | Format code files with Prettier |
+| `pnpm run format:check` | Check formatting without writing |
+| `pnpm run cv` | Regenerate `public/cv.pdf` from `_docs/cv.typ` |

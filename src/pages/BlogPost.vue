@@ -1,44 +1,67 @@
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { IconArrowLeft, IconArrowRight } from '@tabler/icons-vue'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { getPost, getPostContent, blogPosts } from '@/content/blog'
+import { getPost, getPostContent, sortedBlogPosts } from '@/content/blog'
+import { site } from '@/content/site'
+import { formatDate } from '@/lib/date'
 
 const route = useRoute()
-const slug = route.params.slug as string
+const slug = computed(() => route.params.slug as string)
 
-const post = computed(() => getPost(slug))
+const post = computed(() => getPost(slug.value))
 const content = ref('')
+const loading = ref(false)
+const contentError = ref(false)
 
-const sortedPosts = computed(() =>
-  [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
+const currentIndex = computed(() => sortedBlogPosts.findIndex((p) => p.slug === slug.value))
+const prevPost = computed(() => sortedBlogPosts[currentIndex.value + 1])
+const nextPost = computed(() => sortedBlogPosts[currentIndex.value - 1])
+
+let request = 0
+watch(
+  slug,
+  async (value) => {
+    const id = ++request
+    loading.value = true
+    contentError.value = false
+    content.value = ''
+
+    const md = getPostContent(value)
+    if (md === null) {
+      if (id === request) {
+        contentError.value = true
+        loading.value = false
+      }
+      return
+    }
+
+    try {
+      const { marked } = await import('marked')
+      if (id === request) content.value = marked.parse(md) as string
+    } catch {
+      if (id === request) contentError.value = true
+    } finally {
+      if (id === request) loading.value = false
+    }
+  },
+  { immediate: true },
 )
-const currentIndex = computed(() => sortedPosts.value.findIndex((p) => p.slug === slug))
-const prevPost = computed(() => sortedPosts.value[currentIndex.value + 1])
-const nextPost = computed(() => sortedPosts.value[currentIndex.value - 1])
-
-onMounted(async () => {
-  const md = getPostContent(slug)
-  if (md) {
-    const { marked } = await import('marked')
-    content.value = marked(md) as string
-  }
-})
 
 usePageMeta(
-  post.value ? `${post.value.title} | blog | mmunoz` : 'blog | mmunoz',
-  post.value ? post.value.excerpt : '',
-  { path: post.value ? `blog/${post.value.slug}` : 'blog' },
+  computed(() =>
+    post.value
+      ? `${post.value.title} | Blog | ${site.name}`
+      : `Artículo no encontrado | ${site.name}`,
+  ),
+  computed(() => post.value?.excerpt ?? 'La página que buscas no existe o fue movida.'),
+  {
+    path: computed(() => (post.value ? `blog/${post.value.slug}` : undefined)),
+    noindex: computed(() => !post.value),
+    type: computed(() => (post.value ? 'article' : 'website')),
+  },
 )
-
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('es-ES', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
 </script>
 
 <template>
@@ -53,7 +76,7 @@ function formatDate(dateStr: string): string {
       </RouterLink>
 
       <template v-if="post">
-        <article class="card p-6 md:p-10 lg:p-12">
+        <article class="card p-6 md:p-10 lg:p-12" :aria-busy="loading">
           <header class="mb-8 pb-6 border-b-2 border-carbon">
             <h1 class="font-display uppercase text-4xl md:text-5xl leading-[1.05] mb-4">
               {{ post.title }}
@@ -72,7 +95,11 @@ function formatDate(dateStr: string): string {
             </div>
           </header>
 
-          <div class="blog-content" v-html="content"></div>
+          <p v-if="loading" class="text-carbon/60" aria-live="polite">Cargando artículo…</p>
+          <p v-else-if="contentError" class="text-carbon/60" role="alert">
+            No se pudo cargar el artículo. Intenta recargar la página.
+          </p>
+          <div v-else class="blog-content" v-html="content"></div>
         </article>
 
         <nav class="mt-12 pt-6 border-t-2 border-carbon flex flex-col gap-4">
@@ -100,16 +127,12 @@ function formatDate(dateStr: string): string {
               <IconArrowLeft class="size-4" />
               Todos los artículos
             </RouterLink>
-
-            <RouterLink to="/" class="pill hover:bg-carbon hover:text-paper-white"
-              >Portfolio</RouterLink
-            >
           </div>
         </nav>
       </template>
 
       <div v-else class="text-center py-20">
-        <p class="font-display text-3xl mb-6">Artículo no encontrado</p>
+        <h1 class="font-display text-3xl mb-6">Artículo no encontrado</h1>
         <RouterLink to="/blog" class="btn">
           <IconArrowLeft class="size-4" />
           Volver al blog

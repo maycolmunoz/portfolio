@@ -1,3 +1,5 @@
+import type { Component } from 'vue'
+import { site } from './site'
 import {
   IconBrandAlpineJs,
   IconBrandBootstrap,
@@ -23,7 +25,49 @@ import {
   IconDeviceDesktopAnalytics,
   IconLayoutDashboard,
 } from '@tabler/icons-vue'
-export const personalInfo = {
+
+export interface PersonalInfo {
+  name: string
+  lastName: string
+  role: string
+  mainStack: string
+  bio: string
+  avatar: string
+}
+
+export interface ContactLinks {
+  cv: string
+  linkedin: string
+  github: string
+  email: string
+  x: string
+}
+
+export interface StackItem {
+  name: string
+  icon: Component
+}
+
+export interface StackCategory {
+  title: string
+  items: StackItem[]
+}
+
+export interface ExperienceItem {
+  company: string
+  location: string
+  role: string
+  period: string
+  bullets: string[]
+}
+
+export interface EducationItem {
+  title: string
+  link?: string
+  description: string
+}
+
+export const personalInfo: PersonalInfo = {
   name: 'Maycol',
   lastName: 'Muñoz',
   role: 'Full Stack',
@@ -32,15 +76,15 @@ export const personalInfo = {
   avatar: 'https://github.com/maycolmunoz.png?size=200',
 }
 
-export const contacts = {
+export const contacts: ContactLinks = {
   cv: '/cv.pdf',
-  linkedin: 'https://www.linkedin.com/in/maycolmunoz/',
-  github: 'https://github.com/maycolmunoz',
+  linkedin: site.social.linkedin,
+  github: site.social.github,
   email: 'mailto:macarny4@gmail.com',
-  x: 'https://x.com/mmunozlab',
+  x: site.social.x,
 }
 
-export const categorizedStack = [
+export const categorizedStack: StackCategory[] = [
   {
     title: 'NÚCLEO',
     items: [
@@ -88,7 +132,7 @@ export const categorizedStack = [
   },
 ]
 
-export const experience = [
+export const experience: ExperienceItem[] = [
   {
     company: 'InnovaDev Solutions',
     location: 'Remoto',
@@ -103,7 +147,7 @@ export const experience = [
   },
 ]
 
-export const education = [
+export const education: EducationItem[] = [
   {
     title: 'Ingeniería de Sistemas',
     link: 'https://www.unad.edu.co/',
