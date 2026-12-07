@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import ContactBar from './ContactBar.vue'
-import { personalInfo } from '@/content/portfolio'
-import { IconUserCircle } from '@tabler/icons-vue'
+import { contacts, personalInfo } from '@/content/portfolio'
+import { IconArrowUpRight, IconFileCvFilled, IconUserCircle } from '@tabler/icons-vue'
 
 const avatarError = ref(false)
 const handleAvatarError = () => {
@@ -22,7 +22,7 @@ const handleAvatarError = () => {
         <span class="text-sm leading-none font-bold">//</span>
       </span>
       <p class="label truncate">
-        {{ personalInfo.role }}<span class="mx-2 opacity-40">//</span>{{ personalInfo.mainStack }}
+        {{ personalInfo.role }}
       </p>
     </div>
 
@@ -44,7 +44,7 @@ const handleAvatarError = () => {
         </div>
         <div class="min-w-0 flex-1">
           <h1
-            class="font-display text-4xl sm:text-5xl uppercase text-carbon leading-[1.05] tracking-normal"
+            class="font-display text-5xl sm:text-6xl uppercase text-carbon leading-[0.95] tracking-normal"
           >
             <span class="block">{{ personalInfo.name }}</span>
             <span class="block mt-1">{{ personalInfo.lastName }}</span>
@@ -52,11 +52,33 @@ const handleAvatarError = () => {
         </div>
       </div>
 
-      <p class="text-base leading-relaxed text-carbon/75">{{ personalInfo.bio }}</p>
+      <dl class="grid grid-cols-[6.5rem_1fr] items-baseline gap-x-4 gap-y-3">
+        <template v-for="fact in personalInfo.facts" :key="fact.label">
+          <dt class="label text-carbon/60">{{ fact.label }}</dt>
+          <dd class="text-sm font-medium leading-snug">{{ fact.value }}</dd>
+        </template>
+      </dl>
 
-      <div class="border-t-2 border-carbon pt-5">
-        <ContactBar />
-      </div>
+      <a
+        :href="contacts.cv"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center gap-3 border-2 border-carbon rounded-card p-2.5 hover:bg-surface-muted"
+        aria-label="Currículum"
+      >
+        <span class="sticker bg-carbon text-paper-white size-10 grid place-items-center shrink-0">
+          <IconFileCvFilled class="size-5" />
+        </span>
+        <div class="min-w-0 flex-1">
+          <h2 class="font-display text-xl leading-none">Currículum</h2>
+          <p class="text-xs text-carbon/60 truncate mt-1">PDF · una página</p>
+        </div>
+        <IconArrowUpRight class="size-5 shrink-0" />
+      </a>
+    </div>
+
+    <div class="border-t-2 border-carbon bg-surface-muted px-5 py-3 shrink-0">
+      <ContactBar />
     </div>
   </div>
 </template>

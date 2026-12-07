@@ -3,7 +3,7 @@ export const site = {
   name: 'Maycol Muñoz',
   title: 'Maycol Muñoz — Desarrollador Full Stack (Laravel + Vue)',
   description:
-    'Desarrollador full-stack enfocado en el ecosistema TALL (Laravel, Livewire, Alpine, Tailwind). Paneles de administración, SaaS, APIs REST y proyectos open source.',
+    'Desarrollador full stack con 1+ años de experiencia en Laravel y Vue. Paneles de administración, APIs REST y aplicaciones web con foco en rendimiento y seguridad.',
   image: 'https://github.com/maycolmunoz.png?size=400',
   imageWidth: 400,
   imageHeight: 400,

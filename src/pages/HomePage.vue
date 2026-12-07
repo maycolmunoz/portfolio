@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { IconArrowUpRight, IconFileCvFilled } from '@tabler/icons-vue'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { contacts } from '@/content/portfolio'
 import { site } from '@/content/site'
 import AboutMe from '@/components/sections/AboutMe.vue'
 import Stack from '@/components/sections/Stack.vue'
@@ -46,32 +44,13 @@ function onTabKeydown(event: KeyboardEvent, index: number) {
 
 <template>
   <div
-    class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 px-4 sm:px-6 lg:px-8 py-8 relative"
+    class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 px-4 sm:px-6 lg:px-8 pt-16 pb-8 lg:pt-8 relative"
   >
-    <aside class="lg:col-span-4 lg:sticky lg:top-8 self-start space-y-6">
+    <aside class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-8 self-start">
       <AboutMe />
-
-      <div class="flex flex-col gap-4">
-        <a
-          :href="contacts.cv"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="card p-5 md:p-6 flex items-center gap-4 hover:bg-surface-muted"
-          aria-label="Currículum"
-        >
-          <span class="sticker bg-carbon text-paper-white size-12 grid place-items-center shrink-0">
-            <IconFileCvFilled class="size-6" />
-          </span>
-          <div class="min-w-0 flex-1">
-            <h2 class="font-display text-2xl">Currículum</h2>
-            <p class="text-sm text-carbon/70 truncate">PDF · una página</p>
-          </div>
-          <IconArrowUpRight class="size-5 shrink-0" />
-        </a>
-      </div>
     </aside>
 
-    <section class="lg:col-span-8 space-y-4">
+    <section class="lg:col-span-7 xl:col-span-8 space-y-4">
       <div role="tablist" aria-label="Secciones del portafolio" class="flex flex-wrap gap-2">
         <button
           v-for="(tab, index) in tabs"
@@ -99,7 +78,7 @@ function onTabKeydown(event: KeyboardEvent, index: number) {
         role="tabpanel"
         :aria-labelledby="`tab-${activeTab}`"
         tabindex="0"
-        class="card rounded-card-lg p-6 md:p-10 overflow-y-auto h-[70vh] min-h-[420px]"
+        class="card rounded-card-lg p-6 md:p-10 overflow-y-auto h-[75vh] min-h-[420px]"
       >
         <Stack v-show="activeTab === 'stack'" />
         <Experience v-show="activeTab === 'experience'" />

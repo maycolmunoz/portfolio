@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconBriefcase, IconCalendar, IconMapPin } from '@tabler/icons-vue'
+import { IconBriefcase, IconMapPin } from '@tabler/icons-vue'
 import { experience } from '@/content/portfolio'
 </script>
 
@@ -22,10 +22,6 @@ import { experience } from '@/content/portfolio'
           <span class="inline-flex items-center gap-1.5">
             <IconMapPin class="size-4" />
             {{ item.location }}
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <IconCalendar class="size-4" />
-            {{ item.period }}
           </span>
         </div>
 

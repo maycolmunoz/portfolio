@@ -1,5 +1,5 @@
 #set page(paper: "a4", margin: (x: 1.5cm, y: 1.2cm))
-#set text(size: 9pt, font: ("Arial", "Liberation Sans"))
+#set text(size: 10pt, font: ("Arial", "Liberation Sans"))
 #set text(lang: "es")
 #set par(justify: false)
 #set par(leading: 1.1em)
@@ -7,7 +7,7 @@
 #align(center)[
   #text(size: 20pt, weight: "bold", tracking: 0.5pt)[MAYCOL MUÑOZ]
   #v(2pt)
-  #text(size: 11pt, weight: "bold")[Full Stack Developer · Laravel]
+  #text(size: 11pt, weight: "bold")[Desarrollador Full Stack · Laravel + Vue]
   #v(3pt)
   #text(size: 9pt)[
     #link("mailto:macarny4@gmail.com")[#text("macarny4@gmail.com")] #h(.5em) · #h(.5em)
@@ -28,11 +28,11 @@
 
 #section("Perfil")
 
-Desarrollador full stack enfocado en Laravel, Vue y el ecosistema TALL (Tailwind, Alpine.js, Laravel, Livewire), con experiencia en paneles de administración, SaaS y APIs REST. Colaborador open source (Orion, MoonShine). Estudiante de Ingeniería de Sistemas en la UNAD.
+Desarrollador full stack con 1+ años de experiencia en Laravel y Vue. Construyo paneles de administración, APIs REST y aplicaciones web con foco en rendimiento, seguridad y buenas prácticas. Estudiante de Ingeniería de Sistemas en la UNAD.
 
 #section("Experiencia")
 
-#strong[InnovaDev Solutions] — Desarrollador Web #h(1fr) Remoto · 01/2025 – 05/2026
+#strong[InnovaDev Solutions] — Desarrollador Web #h(1fr) Remoto · 05/2025 – 05/2026
 #v(2pt)
 - Desarrollo de aplicaciones web escalables en Laravel, con enfoque en rendimiento y buenas prácticas.
 - Paneles administrativos con Filament, mejorando gestión interna y experiencia de usuario.
@@ -41,17 +41,11 @@ Desarrollador full stack enfocado en Laravel, Vue y el ecosistema TALL (Tailwind
 
 #section("Habilidades")
 
-- #strong[Backend:] PHP, Laravel, Livewire, Filament, Inertia.js, APIs REST
-- #strong[Frontend:] Vue.js, React, JavaScript, HTML, CSS, TailwindCSS, Bootstrap, Alpine.js
+- #strong[Backend:] PHP, Laravel, Livewire, Filament, MoonShine, APIs REST, JWT
+- #strong[Frontend:] Vue.js, React, JavaScript, HTML, CSS, TailwindCSS, Blade, Inertia.js, Alpine.js, Bootstrap
 - #strong[Bases de datos:] MySQL, PostgreSQL
 - #strong[Herramientas:] Git, GitHub, Docker, Vite, Linux
-- #strong[Arquitectura:] Clean Architecture, Multitenant, ERP & CRM
-
-#section("Proyectos")
-
-#strong[Orion] — Starter kit open source para paneles de administración en Laravel con MoonShine (RBAC, arquitectura modular). #link("https://github.com/maycolmunoz/orion")[github.com/maycolmunoz/orion]
-#v(1pt)
-#strong[Comprana] — Plataforma de entrega de comestibles con Laravel, Livewire, Filament y MercadoPago. #link("https://github.com/maycolmunoz/comprana")[github.com/maycolmunoz/comprana]
+- #strong[Arquitectura:] Clean Architecture, Multitenant, RBAC
 
 #section("Educación")
 
