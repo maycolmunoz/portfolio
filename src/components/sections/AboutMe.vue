@@ -2,7 +2,12 @@
 import { ref } from 'vue'
 import ContactBar from './ContactBar.vue'
 import { contacts, personalInfo } from '@/content/portfolio'
-import { IconArrowUpRight, IconFileCvFilled, IconUserCircle } from '@tabler/icons-vue'
+import {
+  IconArrowUpRight,
+  IconClock,
+  IconFileCvFilled,
+  IconUserCircle,
+} from '@tabler/icons-vue'
 
 const avatarError = ref(false)
 const handleAvatarError = () => {
@@ -55,7 +60,17 @@ const handleAvatarError = () => {
       <dl class="grid grid-cols-[6.5rem_1fr] items-baseline gap-x-4 gap-y-3">
         <template v-for="fact in personalInfo.facts" :key="fact.label">
           <dt class="label text-carbon/60">{{ fact.label }}</dt>
-          <dd class="text-sm font-medium leading-snug">{{ fact.value }}</dd>
+          <dd class="text-sm font-medium leading-snug">
+            {{ fact.value }}
+            <span
+              v-if="fact.ongoing"
+              class="inline-flex align-middle text-carbon/60"
+              title="En curso"
+            >
+              <IconClock class="size-3.5" aria-hidden="true" />
+              <span class="sr-only">En curso</span>
+            </span>
+          </dd>
         </template>
       </dl>
 

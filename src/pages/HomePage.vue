@@ -44,7 +44,7 @@ function onTabKeydown(event: KeyboardEvent, index: number) {
 
 <template>
   <div
-    class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 px-4 sm:px-6 lg:px-8 pt-16 pb-8 lg:pt-8 relative"
+    class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 px-4 sm:px-6 lg:px-8 py-8 relative"
   >
     <aside class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-8 self-start">
       <AboutMe />

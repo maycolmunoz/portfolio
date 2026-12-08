@@ -33,6 +33,7 @@ import {
 export interface ProfileFact {
   label: string
   value: string
+  ongoing?: boolean
 }
 
 export interface PersonalInfo {
@@ -81,7 +82,7 @@ export const personalInfo: PersonalInfo = {
   role: 'Desarrollador Full Stack',
   facts: [
     { label: 'Experiencia', value: '1+ años' },
-    { label: 'Estudios', value: 'Ingeniería de Sistemas · UNAD' },
+    { label: 'Estudios', value: 'Ingeniería de Sistemas', ongoing: true },
     { label: 'Idiomas', value: 'Español · Inglés A2' },
   ],
   avatar: 'https://github.com/maycolmunoz.png?size=200',
