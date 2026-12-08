@@ -1,6 +1,7 @@
 export const site = {
   url: 'https://mmunoz.netlify.app',
   name: 'Maycol Muñoz',
+  username: 'mmunoz',
   title: 'Maycol Muñoz — Desarrollador Full Stack',
   description:
     'Desarrollador full stack con 1+ años de experiencia en Laravel y Vue. Paneles de administración, APIs REST y aplicaciones web con foco en rendimiento y seguridad.',

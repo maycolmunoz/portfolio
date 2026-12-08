@@ -6,7 +6,7 @@ import { sortedBlogPosts } from '@/content/blog'
 import { site } from '@/content/site'
 import { formatDate } from '@/lib/date'
 
-usePageMeta(`Blog | ${site.name}`, 'Artículos sobre Laravel, Vue, Linux y desarrollo web.', {
+usePageMeta(`Blog | ${site.username}`, 'Artículos sobre Laravel, Vue, Linux y desarrollo web.', {
   path: 'blog',
 })
 </script>

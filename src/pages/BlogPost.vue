@@ -52,8 +52,8 @@ watch(
 usePageMeta(
   computed(() =>
     post.value
-      ? `${post.value.title} | Blog | ${site.name}`
-      : `Artículo no encontrado | ${site.name}`,
+      ? `${post.value.title} | Blog | ${site.username}`
+      : `Artículo no encontrado | ${site.username}`,
   ),
   computed(() => post.value?.excerpt ?? 'La página que buscas no existe o fue movida.'),
   {
@@ -102,32 +102,23 @@ usePageMeta(
           <div v-else class="blog-content" v-html="content"></div>
         </article>
 
-        <nav class="mt-12 pt-6 border-t-2 border-carbon flex flex-col gap-4">
-          <div class="flex items-center justify-between gap-4">
-            <RouterLink
-              v-if="prevPost"
-              :to="`/blog/${prevPost.slug}`"
-              class="pill min-w-0 hover:bg-carbon hover:text-paper-white"
-            >
-              <IconArrowLeft class="size-4 shrink-0" />
-              <span class="truncate">{{ prevPost.title }}</span>
-            </RouterLink>
-            <RouterLink
-              v-if="nextPost"
-              :to="`/blog/${nextPost.slug}`"
-              class="pill min-w-0 ml-auto hover:bg-carbon hover:text-paper-white"
-            >
-              <span class="truncate">{{ nextPost.title }}</span>
-              <IconArrowRight class="size-4 shrink-0" />
-            </RouterLink>
-          </div>
-
-          <div class="flex items-center justify-between gap-4 border-t-2 border-carbon pt-4">
-            <RouterLink to="/blog" class="btn">
-              <IconArrowLeft class="size-4" />
-              Todos los artículos
-            </RouterLink>
-          </div>
+        <nav v-if="prevPost || nextPost" class="mt-8 flex items-center justify-between gap-4">
+          <RouterLink
+            v-if="prevPost"
+            :to="`/blog/${prevPost.slug}`"
+            class="pill min-w-0 hover:bg-carbon hover:text-paper-white"
+          >
+            <IconArrowLeft class="size-4 shrink-0" />
+            <span class="truncate">{{ prevPost.title }}</span>
+          </RouterLink>
+          <RouterLink
+            v-if="nextPost"
+            :to="`/blog/${nextPost.slug}`"
+            class="pill min-w-0 ml-auto hover:bg-carbon hover:text-paper-white"
+          >
+            <span class="truncate">{{ nextPost.title }}</span>
+            <IconArrowRight class="size-4 shrink-0" />
+          </RouterLink>
         </nav>
       </template>
 
