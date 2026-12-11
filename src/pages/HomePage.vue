@@ -13,15 +13,15 @@ defineOptions({ name: 'home' })
 usePageMeta(site.title, site.description)
 
 const tabs = [
-  { id: 'stack', label: 'Stack' },
-  { id: 'experience', label: 'Experiencia' },
   { id: 'projects', label: 'Proyectos' },
+  { id: 'experience', label: 'Experiencia' },
+  { id: 'stack', label: 'Stack' },
   { id: 'education', label: 'Educación' },
 ] as const
 
 type TabId = (typeof tabs)[number]['id']
 
-const activeTab = ref<TabId>('stack')
+const activeTab = ref<TabId>('projects')
 
 function selectTab(tab: (typeof tabs)[number] | undefined) {
   if (!tab) return
@@ -78,11 +78,11 @@ function onTabKeydown(event: KeyboardEvent, index: number) {
         role="tabpanel"
         :aria-labelledby="`tab-${activeTab}`"
         tabindex="0"
-        class="card rounded-card-lg p-6 md:p-10 overflow-y-auto h-[75vh] min-h-[420px]"
+        class="card rounded-card-lg p-6 md:p-10 lg:overflow-y-auto lg:h-[75vh] min-h-[420px]"
       >
-        <Stack v-show="activeTab === 'stack'" />
-        <Experience v-show="activeTab === 'experience'" />
         <Projects v-show="activeTab === 'projects'" />
+        <Experience v-show="activeTab === 'experience'" />
+        <Stack v-show="activeTab === 'stack'" />
         <Education v-show="activeTab === 'education'" />
       </div>
     </section>

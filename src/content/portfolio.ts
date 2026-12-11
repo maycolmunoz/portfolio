@@ -68,11 +68,16 @@ export interface ExperienceItem {
   role: string
   period: string
   bullets: string[]
+  testimonial?: {
+    quote: string
+    source: string
+  }
 }
 
 export interface EducationItem {
   title: string
-  link?: string
+  institution: string
+  period: string
   description: string
 }
 
@@ -83,7 +88,7 @@ export const personalInfo: PersonalInfo = {
   facts: [
     { label: 'Experiencia', value: '1+ años' },
     { label: 'Estudios', value: 'Ingeniería de Sistemas', ongoing: true },
-    { label: 'Idiomas', value: 'Español · Inglés A2' },
+    { label: 'Idiomas', value: 'Español nativo · Inglés A2' },
   ],
   avatar: 'https://github.com/maycolmunoz.png?size=200',
 }
@@ -150,45 +155,47 @@ export const experience: ExperienceItem[] = [
   {
     company: 'InnovaDev Solutions',
     location: 'Remoto',
-    role: 'Desarrollador Web',
-    period: '05/2025 - 05/2026',
+    role: 'Desarrollador y Líder Técnico de Proyectos',
+    period: '01/2025 - 05/2026',
     bullets: [
-      'Desarrollé aplicaciones web con Laravel, priorizando rendimiento, seguridad y buenas prácticas.',
-      'Implementé paneles de administración con Filament para centralizar la gestión interna y unificar flujos de trabajo.',
-      'Construí interfaces con Blade, Tailwind CSS y Alpine.js, mejorando la experiencia de uso.',
-      'Gestioné el código con Git y GitHub en un flujo colaborativo, con ramas y revisiones.',
+      'Lideré técnicamente proyectos de desarrollo web.',
+      'Desarrollé un producto SaaS propio en PHP y Laravel.',
+      'Implementé paneles de administración con Filament para centralizar la gestión interna.',
+      'Construí interfaces con Blade, Tailwind CSS y Alpine.js; gestioné el código con Git y GitHub.',
     ],
+    testimonial: {
+      quote:
+        'Dejó su huella gracias a su nivel de compromiso, su disposición retadora ante los problemas y una responsabilidad brutal dentro de los procesos de nuestra organización.',
+      source: 'Certificación laboral · InnovaDev Solutions',
+    },
   },
 ]
 
 export const education: EducationItem[] = [
   {
     title: 'Ingeniería de Sistemas',
-    link: 'https://www.unad.edu.co/',
+    institution: 'Universidad Nacional Abierta y a Distancia (UNAD)',
+    period: '2022 – Actualidad',
     description:
-      'Universidad Nacional Abierta y a Distancia (UNAD) · 2022 – Presente. Estudios en curso en diseño, desarrollo y gestión de sistemas.',
+      'Formación virtual en ingeniería de software, sistemas de información y gestión de proyectos de TI. Programa de 149 créditos con acreditación de alta calidad.',
   },
   {
-    title: 'Desarrollo Frontend con React',
-    link: 'https://www.alura.com.br/',
+    title: 'Oracle Next Education (ONE) · Front End',
+    institution: 'Alura',
+    period: '01/2023 – 04/2023',
     description:
-      'Alura + Oracle Next Education · 01/2023 – 06/2023. Formación intensiva en interfaces de usuario modernas con React.',
+      'Programa de 6 formaciones y 343 horas, completado en abril de 2023. Incluye fundamentos de programación, frontend y React.',
   },
   {
     title: 'Diplomado en Desarrollo de Aplicaciones Web',
-    link: 'https://www.utp.edu.co/',
+    institution: 'Universidad Tecnológica de Pereira (UTP)',
+    period: '04/2022 – 12/2022',
     description:
-      'Universidad Tecnológica de Pereira (UTP) · 04/2022 – 12/2022. Formación en aplicaciones web funcionales y escalables.',
-  },
-  {
-    title: 'Desarrollo Fullstack',
-    link: 'https://github.com/Launch-X-Latam',
-    description: 'Launch X · 02/2022 – 05/2022. Proyectos fullstack con JavaScript y Vue.js.',
+      'Diplomado de 200 horas, parte de Misión TIC 2022 Ruta 2 (MinTIC). El programa completo sumó 800 horas en cuatro ciclos.',
   },
 ]
 
 export interface Project {
-  stack: string[]
   title: string
   stars: number
   img?: string
@@ -199,33 +206,29 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    stack: ['Laravel 12', 'MoonShine', 'RBAC', 'Modular'],
     title: 'Orion',
     stars: 17,
     img: 'https://github.com/maycolmunoz/orion/blob/main/_docs/image.png?raw=true',
     description:
-      'Starter kit open source para crear paneles de administración en Laravel con MoonShine: arquitectura modular, RBAC y una base lista para extender sin repetir la configuración inicial.',
+      'Starter kit open source para paneles de administración en Laravel con MoonShine. Trae RBAC, módulos desacoplados e instalación guiada para empezar por el dominio y no por la base.',
     repository: 'https://github.com/maycolmunoz/orion',
-    link: 'https://github.com/maycolmunoz/orion',
   },
   {
-    stack: ['Laravel', 'Vue', 'JWT', 'API REST'],
     title: 'Aventuro',
     stars: 6,
     img: 'https://github.com/maycolmunoz/aventuro/blob/main/_docs/front/home.webp?raw=true',
     description:
-      'Agencia de viajes con API en Laravel y frontend en Vue. Los usuarios exploran paquetes, gestionan reservas y acceden a su cuenta mediante autenticación JWT.',
+      'Agencia de viajes con API REST en Laravel y SPA en Vue. Los usuarios exploran paquetes en un mapa interactivo, reservan y gestionan su cuenta con JWT.',
     repository: 'https://github.com/maycolmunoz/aventuro',
-    link: 'https://youtu.be/1F4ABE5Gtbc',
+    link: 'https://youtu.be/LnFg3o0-9lM',
   },
   {
-    stack: ['Laravel 10', 'Livewire 3', 'Filament', 'MercadoPago'],
     title: 'Comprana',
     stars: 1,
     img: 'https://github.com/maycolmunoz/comprana/blob/main/_docs/imgs/inicio.webp?raw=true',
     description:
-      'Plataforma de entrega de comestibles con catálogo, carrito y pago con MercadoPago. Laravel 10, Livewire 3 y Filament para la gestión de productos y pedidos.',
+      'E-commerce de víveres con catálogo, carrito y checkout con MercadoPago. Laravel + Livewire en la tienda, Filament para la administración y factura PDF automática al aprobar el pago.',
     repository: 'https://github.com/maycolmunoz/comprana',
-    link: 'https://youtu.be/ZDsoQOYZTCI',
+    link: 'https://youtu.be/gkjH6Vorwv8',
   },
 ]

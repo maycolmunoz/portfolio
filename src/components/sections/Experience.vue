@@ -35,6 +35,14 @@ import { experience } from '@/content/portfolio'
             {{ bullet }}
           </li>
         </ul>
+
+        <blockquote
+          v-if="item.testimonial"
+          class="border-2 border-carbon border-l-[6px] bg-surface-muted px-4 py-3 rounded-card max-w-2xl"
+        >
+          <p class="text-base leading-relaxed text-carbon/80">“{{ item.testimonial.quote }}”</p>
+          <footer class="label text-carbon/60 mt-2">— {{ item.testimonial.source }}</footer>
+        </blockquote>
       </div>
     </div>
   </div>

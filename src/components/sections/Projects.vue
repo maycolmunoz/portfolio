@@ -35,16 +35,6 @@ import { projects } from '@/content/portfolio'
         <div class="space-y-3">
           <h2 class="font-display text-2xl">{{ project.title }}</h2>
 
-          <div class="flex flex-wrap gap-2">
-            <span
-              v-for="tech in project.stack"
-              :key="tech"
-              class="pill bg-surface-muted text-carbon text-xs"
-            >
-              {{ tech }}
-            </span>
-          </div>
-
           <p class="text-base leading-relaxed text-carbon/75">
             {{ project.description }}
           </p>
@@ -66,7 +56,7 @@ import { projects } from '@/content/portfolio'
               rel="noopener noreferrer"
               class="pill hover:bg-carbon hover:text-paper-white"
             >
-              Demo
+              Video
               <IconArrowUpRight class="size-4" />
             </a>
           </div>

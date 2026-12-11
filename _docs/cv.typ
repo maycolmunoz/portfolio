@@ -28,16 +28,16 @@
 
 #section("Perfil")
 
-Desarrollador full stack con 1+ años de experiencia en Laravel y Vue. Construyo paneles de administración, APIs REST y aplicaciones web con foco en rendimiento, seguridad y buenas prácticas. Estudiante de Ingeniería de Sistemas en la UNAD.
+Desarrollador full stack con 1+ años de experiencia en Laravel y Vue. Desarrollé un producto SaaS de InnovaDev en PHP/Laravel y lideré técnicamente proyectos de desarrollo web. Construyo paneles de administración, APIs REST y aplicaciones web con foco en rendimiento y seguridad. Estudiante de Ingeniería de Sistemas en la UNAD.
 
 #section("Experiencia")
 
-#strong[InnovaDev Solutions] — Desarrollador Web #h(1fr) Remoto · 05/2025 – 05/2026
+#strong[InnovaDev Solutions] — Desarrollador y Líder Técnico de Proyectos #h(1fr) Remoto · 01/2025 – 05/2026
 #v(2pt)
-- Desarrollo de aplicaciones web escalables en Laravel, con enfoque en rendimiento y buenas prácticas.
-- Paneles administrativos con Filament, mejorando gestión interna y experiencia de usuario.
-- Interfaces interactivas con Blade, TailwindCSS y Alpine.js.
-- Gestión de código con Git y GitHub en flujos colaborativos.
+- Lideré técnicamente proyectos de desarrollo web.
+- Desarrollé un producto SaaS propio en PHP y Laravel.
+- Implementé paneles de administración con Filament para centralizar la gestión interna.
+- Construí interfaces con Blade, Tailwind CSS y Alpine.js; gestioné el código con Git y GitHub.
 
 #section("Habilidades")
 
@@ -50,10 +50,9 @@ Desarrollador full stack con 1+ años de experiencia en Laravel y Vue. Construyo
 #section("Educación")
 
 - #strong[Ingeniería de Sistemas] — UNAD — 2022 – Actualidad
-- #strong[Desarrollo Frontend con React] — Alura / Oracle Next Education — 01/2023 – 06/2023
-- #strong[Diplomado en Desarrollo de Aplicaciones Web] — UTP — 04/2022 – 12/2022
-- #strong[Desarrollo Fullstack] — Launch X — 02/2022 – 05/2022
+- #strong[Oracle Next Education (ONE) · Front End] — Alura — 01/2023 – 04/2023
+- #strong[Diplomado en Desarrollo de Aplicaciones Web] — UTP · Misión TIC 2022 — 04/2022 – 12/2022
 
 #section("Idiomas")
 
-Español (nativo) · Inglés (A2)
+Español nativo · Inglés A2
