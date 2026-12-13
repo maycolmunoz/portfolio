@@ -1,7 +1,6 @@
-import { blogPosts, sortedBlogPosts, type BlogPostMeta } from './blog-meta'
+import { parsePost, type BlogPostMeta } from '@/lib/blog-frontmatter'
 
-export { blogPosts, sortedBlogPosts }
-export type { BlogPostMeta } from './blog-meta'
+export type { BlogPostMeta } from '@/lib/blog-frontmatter'
 
 const rawModules = import.meta.glob('./blog/*.md', {
   eager: true,
@@ -9,14 +8,18 @@ const rawModules = import.meta.glob('./blog/*.md', {
   import: 'default',
 }) as Record<string, string>
 
-export const blogSlugs = Object.keys(rawModules).map((path) =>
-  path.slice('./blog/'.length, -'.md'.length),
+const posts = Object.entries(rawModules).map(([path, raw]) =>
+  parsePost(path.slice('./blog/'.length, -'.md'.length), raw),
 )
 
+export const blogPosts = posts.map((post) => post.meta)
+
+export const sortedBlogPosts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date))
+
 export function getPost(slug: string): BlogPostMeta | undefined {
-  return blogPosts.find((post) => post.slug === slug)
+  return posts.find((post) => post.meta.slug === slug)?.meta
 }
 
 export function getPostContent(slug: string): string | null {
-  return rawModules[`./blog/${slug}.md`] ?? null
+  return posts.find((post) => post.meta.slug === slug)?.content ?? null
 }

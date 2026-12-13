@@ -20,15 +20,13 @@ Vue 3 + Vite + TypeScript portfolio SPA. Deployed on Netlify.
 - Tailwind CSS 4 via `@tailwindcss/vite`; config is CSS-first in `src/assets/main.css` (no `tailwind.config`).
 - Dark mode: `src/composables/useTheme.ts` toggles the `.dark` class on `document.documentElement`; use `dark:` variants.
 - SEO/meta via `@unhead/vue` — use `src/composables/usePageMeta.ts` in pages (accepts refs/getters). Site metadata lives in `src/content/site.ts`; the static head and JSON-LD values in `index.html` are injected from it by `vite.config.ts`.
-- `sitemap.xml` and `robots.txt` are generated at build time from `src/content/blog-meta.ts` (plugin in `vite.config.ts`); the build fails if `.md` files and metadata disagree. Don't edit them by hand.
+- `sitemap.xml` and `robots.txt` are generated at build time from the frontmatter of `src/content/blog/*.md` (plugin in `vite.config.ts`); the build fails if a post's frontmatter is missing or invalid. Don't edit them by hand.
 - Per-route static head for non-JS crawlers requires prerender/SSG, which is not implemented; the SPA updates head tags in the browser.
 - Router uses `createWebHistory`; Netlify SPA fallback lives in `public/_redirects` (`/* /index.html 200`).
 
 ## Content gotchas
 
 - **All site content is code.** Edit `src/content/portfolio.ts` (personal info, stack, projects, education, contacts) to change the site — no CMS or data files.
-- **Adding a blog post requires editing two files** and keeping the slug in sync:
-  1. `src/content/blog/<slug>.md` (raw markdown, **no frontmatter** — rendered with `marked`)
-  2. the metadata entry (slug, title, date, tags, excerpt) in `src/content/blog-meta.ts`, where the slug must match the `.md` filename.
+- **A blog post is one file:** `src/content/blog/<slug>.md`, where the filename is the slug. Metadata lives in strict `key: value` frontmatter (no YAML): `title`, `date` (YYYY-MM-DD), `tags` (comma-separated) and `excerpt` are all required, one per line, between `---` lines. Unknown or missing fields fail the tests and the build (`src/lib/blog-frontmatter.ts`).
 - Blog copy and most site copy are in **Spanish**; write new content in Spanish.
 - Content images often hotlink from GitHub raw URLs; keep that pattern.

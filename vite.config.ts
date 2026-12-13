@@ -1,12 +1,12 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import tailwindcss from '@tailwindcss/vite'
-import { validateBlogContent } from './src/lib/blog-validation'
-import { blogPosts } from './src/content/blog-meta'
+import { parsePost } from './src/lib/blog-frontmatter'
 import { site } from './src/content/site'
 import { renderSitemap } from './src/lib/sitemap'
 
@@ -53,18 +53,18 @@ function sitemap(): Plugin {
     apply: 'build',
     generateBundle() {
       const blogDir = fileURLToPath(new URL('./src/content/blog', import.meta.url))
-      const files = readdirSync(blogDir)
+      const slugs = readdirSync(blogDir)
         .filter((file) => file.endsWith('.md'))
-        .map((file) => file.slice(0, -3))
+        .map(
+          (file) =>
+            parsePost(file.slice(0, -3), readFileSync(join(blogDir, file), 'utf8')).meta.slug,
+        )
         .sort()
-      const errors = validateBlogContent(blogPosts, files)
-      if (errors.length) throw new Error(`Blog content mismatch (${errors.join('; ')}).`)
 
-      const metadata = blogPosts.map((post) => post.slug).sort()
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
-        source: renderSitemap(['', 'blog', ...metadata.map((slug) => `blog/${slug}`)], site.url),
+        source: renderSitemap(['', 'blog', ...slugs.map((slug) => `blog/${slug}`)], site.url),
       })
       this.emitFile({
         type: 'asset',

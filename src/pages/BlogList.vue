@@ -29,17 +29,9 @@ usePageMeta(`Blog | ${site.username}`, 'Artículos sobre Laravel, Vue, Linux y d
       </header>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article v-for="(post, index) in sortedBlogPosts" :key="post.slug" class="card p-4 md:p-5">
+        <article v-for="post in sortedBlogPosts" :key="post.slug" class="card p-4 md:p-5">
           <RouterLink :to="`/blog/${post.slug}`" class="block space-y-3">
-            <div class="flex items-start gap-3">
-              <span
-                class="sticker size-8 grid place-items-center shrink-0 label bg-carbon text-paper-white font-mono"
-                aria-hidden="true"
-              >
-                {{ String(index + 1).padStart(2, '0') }}
-              </span>
-              <h2 class="font-display text-2xl leading-snug">{{ post.title }}</h2>
-            </div>
+            <h2 class="font-display text-2xl leading-snug">{{ post.title }}</h2>
 
             <p class="text-sm text-carbon/60">{{ formatDate(post.date) }}</p>
 

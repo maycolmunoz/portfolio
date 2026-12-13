@@ -1,3 +1,10 @@
+---
+title: Múltiples cuentas de GitHub con SSH (Linux)
+date: 2026-04-20
+tags: GitHub, SSH, Linux, Git
+excerpt: Configura múltiples cuentas de GitHub mediante SSH para separar entornos personales y profesionales en una misma máquina.
+---
+
 Si utilizas una cuenta personal y otra profesional en GitHub, puedes configurar ambas mediante SSH para gestionar sus repositorios sin cambiar de credenciales constantemente.
 
 ## Generar una clave SSH para cada cuenta
@@ -49,7 +56,7 @@ Los alias permiten seleccionar la clave correspondiente. El puerto 443 es una al
 
 ## Agregar las claves al ssh-agent
 
-El agente SSH es opcional si tus claves no tienen *passphrase*. Si necesitas utilizarlo:
+El agente SSH evita introducir la *passphrase* cada vez que usas una clave protegida. Para iniciarlo y agregar tus claves:
 
 ```bash
 eval "$(ssh-agent -s)"
@@ -58,7 +65,7 @@ ssh-add ~/.ssh/id_ed25519_github_personal
 ssh-add ~/.ssh/id_ed25519_github_work
 ```
 
-No añadas estos comandos automáticamente a `~/.bashrc` sin comprobar antes cómo gestiona tu entorno el agente SSH, ya que podrías iniciar procesos adicionales en cada terminal.
+Evita añadir estos comandos a `~/.bashrc` sin comprobar cómo gestiona tu entorno el agente SSH: podrías iniciar un proceso adicional en cada terminal.
 
 ## Clonar repositorios
 
@@ -96,7 +103,7 @@ Al no utilizar `--global`, estos valores solo se aplican al repositorio actual.
 
 ## Verificar la configuración
 
-Comprueba que cada alias se autentica con la cuenta esperada:
+Comprueba que cada alias autentica la cuenta esperada:
 
 ```bash
 ssh -T git@github-personal

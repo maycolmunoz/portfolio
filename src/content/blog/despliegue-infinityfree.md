@@ -1,3 +1,10 @@
+---
+title: Despliegue de Laravel en InfinityFree
+date: 2025-11-20
+tags: Laravel, InfinityFree, Despliegue, FTP
+excerpt: Publica tu proyecto Laravel en hosting compartido: preparación de archivos, base de datos, subida por FTP con FileZilla y configuración del .htaccess.
+---
+
 Desplegar un proyecto Laravel en hosting compartido no requiere herramientas avanzadas. Esta guía cubre los pasos para publicar tu proyecto en InfinityFree usando FTP y la configuración mínima necesaria.
 
 ## Requisitos
@@ -5,32 +12,22 @@ Desplegar un proyecto Laravel en hosting compartido no requiere herramientas ava
 Antes de comenzar, asegúrate de contar con lo siguiente:
 
 - Una cuenta en InfinityFree.
-- Un proyecto Laravel funcionando en local.
+- Un proyecto Laravel funcionando en local.
 - Un cliente FTP como FileZilla.
 
-## Paso 1: Preparar el Proyecto
+Haz una copia de seguridad del proyecto antes de modificarlo.
 
-Para evitar problemas, realiza una copia de seguridad de tu proyecto, ya que haremos algunos cambios.
-
-## Paso 2: Limpiar Archivos Innecesarios
-
-Elimina los siguientes archivos y carpetas para reducir el tamaño del proyecto:
-
-- Archivos de documentación, como `README.md`.
-- Imágenes u otros archivos dentro de `storage` que no sean esenciales.
-- La carpeta `vendor` (se reinstalará más adelante).
-
-## Paso 3: Configurar la Base de Datos
+## Configurar la base de datos
 
 1. Crea una base de datos en InfinityFree desde el panel de control.
-2. Copia el host, usuario y contraseña proporcionados.
-3. Configura el archivo `.env` en tu proyecto con estos valores.
-4. Exporta tu base de datos local a SQL.
-5. Importa el SQL de tu base de datos a la base de datos de InfinityFree.
+2. Copia el nombre de la base de datos, el host, el usuario y la contraseña proporcionados.
+3. Configura el archivo `.env` de tu proyecto con estos valores.
+4. Exporta tu base de datos local a un archivo SQL.
+5. Importa el archivo SQL en la base de datos de InfinityFree.
 
-## Paso 4: Instalar Dependencias y Optimizar el Proyecto
+## Instalar dependencias y optimizar el proyecto
 
-Ejecuta los siguientes comandos en tu terminal para instalar solo las dependencias necesarias y optimizar la aplicación:
+Ejecuta estos comandos en tu entorno local para instalar las dependencias de producción y optimizar la aplicación:
 
 ```bash
 composer install --no-dev --optimize-autoloader
@@ -38,20 +35,22 @@ composer install --no-dev --optimize-autoloader
 php artisan optimize
 ```
 
-## Paso 5: Subir Archivos al Servidor
+## Subir los archivos al servidor
 
-1. Conéctate a tu cuenta de InfinityFree usando **FileZilla**.
-2. Sube la carpeta de tu proyecto dentro de `htdocs`.
+1. Conéctate a tu cuenta de InfinityFree con FileZilla.
+2. Sube el contenido completo del proyecto directamente a `htdocs`, incluidas las carpetas `public`, `vendor` y `storage`, y el archivo `.env`.
 
-## Paso 6: Configurar el .htaccess
+## Configurar el .htaccess
 
-Crea un archivo `.htaccess` y agrega el siguiente código, reemplazando `tuproyecto` por el nombre de la carpeta de tu proyecto. Luego, sube este archivo a `htdocs`.
+Crea un archivo `.htaccess` en `htdocs` con el siguiente contenido:
 
 ```apache
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^(.*)$ tuproyecto/public/index.php/$1 [L]
+    RewriteRule (.*) /public/$1 [L]
 </IfModule>
 ```
 
-Con estos pasos, tu proyecto Laravel debería estar funcionando en **InfinityFree**.
+Conserva el `.htaccess` incluido en `public`: el archivo de `htdocs` dirige las peticiones a esa carpeta y la configuración de Laravel las envía a `index.php`.
+
+Con estos pasos, tu proyecto Laravel debería estar funcionando en InfinityFree.

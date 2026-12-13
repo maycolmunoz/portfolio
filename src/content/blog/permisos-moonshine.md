@@ -1,4 +1,13 @@
+---
+title: Permisos en MoonShine
+date: 2025-09-24
+tags: MoonShine, Laravel, Permisos, Roles
+excerpt: Configura permisos basados en roles en MoonShine con el paquete sweet1s/moonshine-roles-permissions.
+---
+
 MoonShine es un panel de administración para Laravel. Con el paquete `sweet1s/moonshine-roles-permissions` puedes agregar un sistema de roles y permisos basado en Spatie Permission.
+
+## Instalar el paquete
 
 Una vez instalado MoonShine, instala el paquete de permisos:
 
@@ -6,20 +15,18 @@ Una vez instalado MoonShine, instala el paquete de permisos:
 composer require sweet1s/moonshine-roles-permissions
 ```
 
-En el archivo de configuración de MoonShine, actualice el modelo de usuario al siguiente modelo:
+En el archivo de configuración de MoonShine, usa el modelo `User` para la autenticación:
 
 ```php
 'auth' => [
-    'enabled' => true,
-    'guard' => 'moonshine',
-    'model' => \App\Models\User::class, // Authenticate::class,
-    'pipelines' => [],
+    // ...
+    'model' => \App\Models\User::class,
 ],
 ```
 
-## Creación del Modelo Role
+## Crear el modelo Role
 
-Cree un modelo llamado `Role` que extienda el modelo `Role` proporcionado por Spatie.
+Crea un modelo `Role` que extienda el modelo proporcionado por Spatie:
 
 ```bash
 php artisan make:model Role
@@ -39,20 +46,22 @@ class Role extends SpatieRole
 }
 ```
 
-## Publicación de Configuración de Spatie
+## Publicar la configuración de Spatie
 
 ```bash
 php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"
 ```
 
-En el archivo `permission.php`, reemplaza el modelo `Role` predeterminado:
+En `config/permission.php`, reemplaza el modelo `Role` predeterminado:
 
 ```php
 'models' => [
+    // ...
     'role' => App\Models\Role::class,
+],
 ```
 
-## Modificación del Modelo User
+## Modificar el modelo User
 
 Agrega el siguiente _trait_ y define la constante `SUPER_ADMIN_ROLE_ID`:
 
@@ -67,22 +76,26 @@ class User extends Authenticatable
 }
 ```
 
-## Refrescar Base de Datos y Configurar Permisos
+## Instalar los permisos
+
+Ejecuta las migraciones pendientes y, después, el instalador del paquete:
 
 ```bash
-php artisan migrate:refresh
+php artisan migrate
 php artisan moonshine-rbac:install
 ```
 
-## Creación de SuperAdmin
+## Crear un superadministrador
 
 ```bash
 php artisan moonshine-rbac:user
 ```
 
-## Modificación de Recursos en MoonShine
+## Configurar los recursos de MoonShine
 
-### Proveedor
+### Registrar los recursos
+
+Registra los recursos del paquete en el proveedor de MoonShine:
 
 ```php
 use Sweet1s\MoonshineRBAC\Resource\PermissionResource;
@@ -91,19 +104,21 @@ use Sweet1s\MoonshineRBAC\Resource\UserResource;
 
 public function boot(CoreContract $core, ConfiguratorContract $config): void
 {
-    // $config->authEnable();
-
     $core
         ->resources([
-            UserResource::class, // pages([
+            UserResource::class,
+            RoleResource::class,
+            PermissionResource::class,
+        ])
+        ->pages([
             ...$config->getPages(),
         ]);
 }
 ```
 
-### Menú
+### Configurar el menú
 
-Recuerda eliminar `…parent::menu()`:
+Agrega los recursos al menú:
 
 ```php
 use Sweet1s\MoonshineRBAC\Resource\PermissionResource;
@@ -113,18 +128,18 @@ use Sweet1s\MoonshineRBAC\Resource\UserResource;
 protected function menu(): array
 {
     return [
-        MenuGroup::make('System',[
-            MenuItem::make('Admins',  UserResource::class),
-            MenuItem::make('Roles',  RoleResource::class),
-            MenuItem::make('Permisos',  PermissionResource::class)
+        MenuGroup::make('Sistema', [
+            MenuItem::make('Administradores', UserResource::class),
+            MenuItem::make('Roles', RoleResource::class),
+            MenuItem::make('Permisos', PermissionResource::class),
         ]),
     ];
 }
 ```
 
-## Uso de Permisos Basados en Roles
+## Aplicar permisos a los recursos
 
-En los recursos donde deseas aplicar permisos basados en roles, usa el siguiente _trait_:
+En los recursos donde quieras aplicar permisos basados en roles, usa el siguiente _trait_:
 
 ```php
 use Sweet1s\MoonshineRBAC\Traits\WithRolePermissions;
@@ -135,12 +150,10 @@ class PostResource extends ModelResource
 }
 ```
 
-## Creación de Permisos Relacionados a un Recurso
+## Generar permisos para un recurso
 
 ```bash
 php artisan moonshine-rbac:permissions PostResource
 ```
 
-## Documentación del Paquete
-
-Con estos pasos tendrás un sistema de roles y permisos funcional en tu panel de MoonShine. Para más información, consulta la documentación oficial: [MoonShine Roles & Permissions](https://github.com/sweet1s/moonshine-roles-permissions)
+Con estos pasos tendrás un sistema de roles y permisos funcional en tu panel de MoonShine. Para más información, consulta la [documentación oficial del paquete](https://github.com/sweet1s/moonshine-roles-permissions).

@@ -1,4 +1,11 @@
-Si al intentar entrar a un sitio web tu navegador muestra alguno de estos errores, el problema está en la resolución DNS:
+---
+title: Solución DNS: sitios que no cargan
+date: 2026-06-08
+tags: DNS, Redes, Privacidad, Navegadores
+excerpt: Activa DNS-over-HTTPS en Firefox, Chrome, Chromium y Brave para descartar fallos del servicio DNS de tu red.
+---
+
+Si al acceder a un sitio web aparece alguno de estos errores, la causa puede estar en la resolución DNS:
 
 - `DNS_PROBE_POSSIBLE`
 - `DNS_PROBE_FINISHED_NXDOMAIN`
@@ -7,36 +14,36 @@ Si al intentar entrar a un sitio web tu navegador muestra alguno de estos errore
 
 ## Causa
 
-El navegador no logra obtener la dirección IP asociada al dominio, generalmente porque el servicio DNS de la red o del proveedor de internet falla o bloquea la consulta.
+El navegador no logra obtener la dirección IP asociada al dominio. El servicio DNS de la red o del proveedor de internet puede fallar o bloquear la consulta; un error `NXDOMAIN` también puede indicar que el dominio no existe.
 
-## Solución recomendada
+## Probar DNS seguro
 
-Activar **DNS seguro (DNS-over-HTTPS)** en el navegador.
+Si el dominio está bien escrito y sigue sin cargar, prueba a activar **DNS seguro (DNS-over-HTTPS)** en el navegador.
 
 ### Firefox
 
-1. Abrir **Configuración**.
-2. Ir a **Privacidad y seguridad**.
-3. Buscar **DNS sobre HTTPS**.
-4. Activarlo y seleccionar un proveedor como Cloudflare, NextDNS o Google.
+1. Abre **Configuración**.
+2. Ve a **Privacidad y seguridad**.
+3. Busca **DNS sobre HTTPS**.
+4. Actívalo y selecciona un proveedor como Cloudflare, NextDNS o Google.
 
 ### Chrome, Chromium y Brave
 
-1. Abrir **Configuración**.
-2. Ir a **Privacidad y seguridad**.
-3. Entrar en **Usar DNS seguro**.
-4. Activarlo y elegir un proveedor compatible.
+1. Abre **Configuración**.
+2. Ve a **Privacidad y seguridad**.
+3. Entra en **Seguridad**.
+4. Activa **Usar DNS seguro** y elige un proveedor compatible.
 
 ## ¿Qué es DNS seguro?
 
-DNS seguro envía las consultas DNS mediante una conexión cifrada HTTPS, mejorando la privacidad y evitando problemas que pueden producirse con la resolución DNS tradicional.
+DNS seguro cifra las consultas DNS mediante HTTPS. Así mejora la privacidad y permite usar otro resolvedor cuando el servicio DNS de tu red falla o bloquea consultas.
 
 ## Verificación
 
-Una vez habilitado:
+Después de activarlo:
 
 1. Recarga la página.
-2. Limpia la caché DNS del navegador si es necesario.
+2. Limpia la caché DNS del navegador si la página sigue sin cargar.
 3. Comprueba si el sitio web carga correctamente.
 
-Si el problema desaparece tras activar DNS seguro, la causa probablemente esté relacionada con el servicio DNS utilizado por la red o el proveedor de internet.
+Si el sitio carga después de activar DNS seguro, la causa probablemente estaba relacionada con el servicio DNS de la red o del proveedor de internet.

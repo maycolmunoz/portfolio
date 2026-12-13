@@ -1,36 +1,66 @@
 import { describe, expect, it } from 'vitest'
-import { validateBlogContent } from '@/lib/blog-validation'
-import { blogPosts, sortedBlogPosts } from './blog-meta'
-import { blogSlugs, getPostContent } from './blog'
+import { parsePost } from '@/lib/blog-frontmatter'
+import { blogPosts, getPostContent, sortedBlogPosts } from './blog'
 
-describe('blog content', () => {
-  it('has a markdown file for every post', () => {
+const frontmatter = (fields: string) => `---\n${fields}\n---\n\nCuerpo\n`
+
+describe('parsePost', () => {
+  it('reads the fields and strips the frontmatter from the content', () => {
+    const post = parsePost(
+      'hola-mundo',
+      frontmatter('title: Hola: mundo\ndate: 2026-01-02\ntags: Vue, Vitest\nexcerpt: Un resumen.'),
+    )
+
+    expect(post.meta).toEqual({
+      slug: 'hola-mundo',
+      title: 'Hola: mundo',
+      date: '2026-01-02',
+      tags: ['Vue', 'Vitest'],
+      excerpt: 'Un resumen.',
+    })
+    expect(post.content).toBe('Cuerpo\n')
+  })
+
+  it('rejects a post without frontmatter', () => {
+    expect(() => parsePost('sin-frontmatter', 'Solo texto\n')).toThrow('sin-frontmatter')
+  })
+
+  it('rejects a missing field', () => {
+    expect(() => parsePost('x', frontmatter('title: T\ndate: 2026-01-02\ntags: a'))).toThrow(
+      'excerpt',
+    )
+  })
+
+  it('rejects an unknown field', () => {
+    expect(() =>
+      parsePost('x', frontmatter('title: T\ndate: 2026-01-02\ntags: a\nexcerpt: E\nauthor: yo')),
+    ).toThrow('author')
+  })
+
+  it('rejects an invalid date', () => {
+    expect(() =>
+      parsePost('x', frontmatter('title: T\ndate: 2026-02-30\ntags: a\nexcerpt: E')),
+    ).toThrow('2026-02-30')
+  })
+
+  it('rejects an empty tag list', () => {
+    expect(() =>
+      parsePost('x', frontmatter('title: T\ndate: 2026-01-02\ntags: ,\nexcerpt: E')),
+    ).toThrow('tags')
+  })
+})
+
+describe('blog posts', () => {
+  it('parses every markdown file in src/content/blog', () => {
+    expect(blogPosts.length).toBeGreaterThan(0)
+
     for (const post of blogPosts) {
+      expect(post.title, post.slug).toBeTruthy()
+      expect(post.tags.length, post.slug).toBeGreaterThan(0)
+      expect(post.excerpt, post.slug).toBeTruthy()
       expect(getPostContent(post.slug), post.slug).toBeTruthy()
+      expect(getPostContent(post.slug), post.slug).not.toContain('---\ntitle:')
     }
-  })
-
-  it('passes the build validation in both directions', () => {
-    expect(validateBlogContent(blogPosts, blogSlugs)).toEqual([])
-  })
-
-  it('reports missing metadata, missing files, duplicate slugs and invalid dates', () => {
-    expect(validateBlogContent([], ['orphan'])).toEqual(['missing metadata: orphan'])
-    expect(validateBlogContent([{ slug: 'orphan', date: '2026-01-01' }], [])).toEqual([
-      'missing markdown: orphan',
-    ])
-    expect(
-      validateBlogContent(
-        [
-          { slug: 'a', date: '2026-01-01' },
-          { slug: 'a', date: '2026-01-02' },
-        ],
-        ['a'],
-      ),
-    ).toEqual(['duplicate metadata: a'])
-    expect(validateBlogContent([{ slug: 'a', date: '2026-02-30' }], ['a'])).toEqual([
-      'invalid dates: a',
-    ])
   })
 
   it('sorts posts newest first', () => {
