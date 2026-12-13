@@ -6,7 +6,7 @@ import { sortedBlogPosts } from '@/content/blog'
 import { site } from '@/content/site'
 import { formatDate } from '@/lib/date'
 
-usePageMeta(`Blog | ${site.username}`, 'Artículos sobre Laravel, Vue, Linux y desarrollo web.', {
+usePageMeta(`Blog | ${site.name}`, 'Artículos sobre Laravel, Vue, Linux y desarrollo web.', {
   path: 'blog',
 })
 </script>
@@ -15,17 +15,15 @@ usePageMeta(`Blog | ${site.username}`, 'Artículos sobre Laravel, Vue, Linux y d
   <div class="bg-console-canvas py-10 min-h-screen">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
       <header class="mb-10">
-        <div>
-          <div class="flex items-center gap-3 mb-2">
-            <span
-              class="sticker bg-carbon text-paper-white rounded-full size-12 grid place-items-center shrink-0"
-            >
-              <IconArticle class="size-6" />
-            </span>
-            <h1 class="font-display text-5xl md:text-6xl uppercase leading-[0.8]">Blog</h1>
-          </div>
-          <p class="text-base md:text-lg text-carbon/70 ml-1">Artículos</p>
+        <div class="flex items-center gap-3 mb-2">
+          <span
+            class="sticker bg-carbon text-paper-white rounded-full size-12 grid place-items-center shrink-0"
+          >
+            <IconArticle class="size-6" />
+          </span>
+          <h1 class="font-display text-5xl md:text-6xl uppercase leading-[0.8]">Blog</h1>
         </div>
+        <p class="text-base md:text-lg text-carbon/70 ml-1">Artículos</p>
       </header>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

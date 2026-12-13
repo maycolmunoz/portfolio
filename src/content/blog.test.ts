@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { parsePost } from '@/lib/blog-frontmatter'
-import { blogPosts, getPostContent, sortedBlogPosts } from './blog'
+import { getPost, sortedBlogPosts } from './blog'
 
 const frontmatter = (fields: string) => `---\n${fields}\n---\n\nCuerpo\n`
 
@@ -52,14 +52,15 @@ describe('parsePost', () => {
 
 describe('blog posts', () => {
   it('parses every markdown file in src/content/blog', () => {
-    expect(blogPosts.length).toBeGreaterThan(0)
+    expect(sortedBlogPosts.length).toBeGreaterThan(0)
 
-    for (const post of blogPosts) {
+    for (const post of sortedBlogPosts) {
+      const content = getPost(post.slug)?.content
       expect(post.title, post.slug).toBeTruthy()
       expect(post.tags.length, post.slug).toBeGreaterThan(0)
       expect(post.excerpt, post.slug).toBeTruthy()
-      expect(getPostContent(post.slug), post.slug).toBeTruthy()
-      expect(getPostContent(post.slug), post.slug).not.toContain('---\ntitle:')
+      expect(content, post.slug).toBeTruthy()
+      expect(content, post.slug).not.toContain('---\ntitle:')
     }
   })
 

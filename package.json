@@ -13,8 +13,8 @@
     "lint:fix": "oxlint --fix && eslint . --fix --cache",
     "test": "TZ=America/Bogota vitest run",
     "cv": "typst compile _docs/cv.typ public/cv.pdf",
-    "format": "prettier --write --experimental-cli \"src/**/*.{ts,vue,css}\" \"*.{json,ts}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,vue,css}\" \"*.{json,ts}\""
+    "format": "prettier --write --experimental-cli \"src/**/*.{ts,vue,css}\" \"vite/**/*.ts\" \"*.{json,ts}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,vue,css}\" \"vite/**/*.ts\" \"*.{json,ts}\""
   },
   "dependencies": {
     "@tabler/icons-vue": "^3.41.1",

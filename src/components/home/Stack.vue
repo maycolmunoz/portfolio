@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { categorizedStack } from '@/content/portfolio'
-import { categoryBadges } from '@/lib/stickers'
 </script>
 
 <template>
@@ -15,7 +14,9 @@ import { categoryBadges } from '@/lib/stickers'
       >
         <span
           class="sticker size-7 grid place-items-center shrink-0 font-mono text-xs font-bold"
-          :class="categoryBadges[categoryIndex] ?? categoryBadges[0]"
+          :class="
+            categoryIndex % 2 === 0 ? 'bg-carbon text-paper-white' : 'bg-surface-muted text-carbon'
+          "
           aria-hidden="true"
         >
           {{ String(categoryIndex + 1).padStart(2, '0') }}

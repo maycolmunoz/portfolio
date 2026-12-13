@@ -1,0 +1,128 @@
+/* Blog content styles — Neo-brutalist */
+.blog-content h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  margin-top: 2rem;
+}
+.blog-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  margin-top: 2.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-carbon);
+}
+.blog-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  margin-top: 2rem;
+}
+.blog-content h4 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  margin-top: 1.5rem;
+}
+.blog-content p {
+  margin-bottom: 1.25rem;
+  line-height: 1.56;
+  font-size: 1.0625rem;
+}
+.blog-content ul,
+.blog-content ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.56;
+}
+.blog-content li {
+  margin-bottom: 0.5rem;
+}
+.blog-content ul li {
+  list-style-type: disc;
+}
+.blog-content ol li {
+  list-style-type: decimal;
+}
+.blog-content code {
+  font-family: var(--font-mono);
+  background-color: var(--color-surface-muted);
+  border: 1.5px solid var(--color-carbon);
+  padding: 1px 10px;
+  border-radius: 9999px;
+  font-size: 0.875em;
+}
+.blog-content pre {
+  background-color: #000000;
+  color: #ffffff;
+  border: 2px solid var(--color-carbon);
+  box-shadow: 4px 4px 0px 0px var(--color-carbon);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+.blog-content pre code {
+  color: #ffffff;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.85em;
+}
+.blog-content a {
+  color: var(--color-carbon);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.blog-content a:hover {
+  background-color: var(--color-carbon);
+  color: var(--color-paper-white);
+}
+.blog-content blockquote {
+  border: 2px solid var(--color-carbon);
+  border-left-width: 6px;
+  padding: 0.75rem 1rem 0.75rem 1.25rem;
+  margin: 1.5rem 0;
+  background-color: var(--color-surface-muted);
+  border-radius: var(--radius-card);
+}
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  border: 2px solid var(--color-carbon);
+  box-shadow: 4px 4px 0px 0px var(--color-carbon);
+  margin: 1.5rem 0;
+}
+.blog-content hr {
+  border: none;
+  border-top: 2px solid var(--color-carbon);
+  margin: 2rem 0;
+}
+.blog-content strong {
+  font-weight: 700;
+}
+.blog-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+}
+.blog-content th,
+.blog-content td {
+  border: 2px solid var(--color-carbon);
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+}
+.blog-content th {
+  background-color: var(--color-surface-muted);
+  font-weight: 700;
+}

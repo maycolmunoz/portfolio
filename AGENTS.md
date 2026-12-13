@@ -17,10 +17,11 @@ Vue 3 + Vite + TypeScript portfolio SPA. Deployed on Netlify.
 ## Architecture
 
 - `@` alias → `src` (vite.config.ts + tsconfig).
-- Tailwind CSS 4 via `@tailwindcss/vite`; config is CSS-first in `src/assets/main.css` (no `tailwind.config`).
+- Route components live in `src/views`; components used only by the home live in `src/components/home`.
+- Tailwind CSS 4 via `@tailwindcss/vite`; config is CSS-first in `src/assets/main.css`, which imports tokens, base, components and blog styles (no `tailwind.config`).
 - Dark mode: `src/composables/useTheme.ts` toggles the `.dark` class on `document.documentElement`; use `dark:` variants.
-- SEO/meta via `@unhead/vue` — use `src/composables/usePageMeta.ts` in pages (accepts refs/getters). Site metadata lives in `src/content/site.ts`; the static head and JSON-LD values in `index.html` are injected from it by `vite.config.ts`.
-- `sitemap.xml` and `robots.txt` are generated at build time from the frontmatter of `src/content/blog/*.md` (plugin in `vite.config.ts`); the build fails if a post's frontmatter is missing or invalid. Don't edit them by hand.
+- SEO/meta via `@unhead/vue` — use `src/composables/usePageMeta.ts` in views (accepts refs/getters). Site metadata lives in `src/content/site.ts`; the static head and JSON-LD values in `index.html` are injected from it by `vite/plugins/html-meta.ts`.
+- `sitemap.xml` and `robots.txt` are generated at build time from the frontmatter of `src/content/blog/*.md` (plugin in `vite/plugins/sitemap.ts`); the build fails if a post's frontmatter is missing or invalid. Don't edit them by hand.
 - Per-route static head for non-JS crawlers requires prerender/SSG, which is not implemented; the SPA updates head tags in the browser.
 - Router uses `createWebHistory`; Netlify SPA fallback lives in `public/_redirects` (`/* /index.html 200`).
 

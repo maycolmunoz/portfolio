@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { IconArrowLeft, IconArrowRight } from '@tabler/icons-vue'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { getPost, getPostContent, sortedBlogPosts } from '@/content/blog'
+import { getPost, sortedBlogPosts } from '@/content/blog'
 import { site } from '@/content/site'
 import { formatDate } from '@/lib/date'
 
@@ -28,8 +28,8 @@ watch(
     contentError.value = false
     content.value = ''
 
-    const md = getPostContent(value)
-    if (md === null) {
+    const md = getPost(value)?.content
+    if (md === undefined) {
       if (id === request) {
         contentError.value = true
         loading.value = false
@@ -52,12 +52,12 @@ watch(
 usePageMeta(
   computed(() =>
     post.value
-      ? `${post.value.title} | Blog | ${site.username}`
-      : `Artículo no encontrado | ${site.username}`,
+      ? `${post.value.meta.title} | Blog | ${site.name}`
+      : `Artículo no encontrado | ${site.name}`,
   ),
-  computed(() => post.value?.excerpt ?? 'La página que buscas no existe o fue movida.'),
+  computed(() => post.value?.meta.excerpt ?? 'La página que buscas no existe o fue movida.'),
   {
-    path: computed(() => (post.value ? `blog/${post.value.slug}` : undefined)),
+    path: computed(() => (post.value ? `blog/${post.value.meta.slug}` : undefined)),
     noindex: computed(() => !post.value),
     type: computed(() => (post.value ? 'article' : 'website')),
   },
@@ -79,14 +79,14 @@ usePageMeta(
         <article class="card p-6 md:p-10 lg:p-12" :aria-busy="loading">
           <header class="mb-8 pb-6 border-b-2 border-carbon">
             <h1 class="font-display uppercase text-4xl md:text-5xl leading-[1.05] mb-4">
-              {{ post.title }}
+              {{ post.meta.title }}
             </h1>
 
-            <p class="text-sm text-carbon/60 mb-3">{{ formatDate(post.date) }}</p>
+            <p class="text-sm text-carbon/60 mb-3">{{ formatDate(post.meta.date) }}</p>
 
             <div class="flex flex-wrap gap-2">
               <span
-                v-for="tag in post.tags"
+                v-for="tag in post.meta.tags"
                 :key="tag"
                 class="pill bg-surface-muted text-carbon text-xs"
               >

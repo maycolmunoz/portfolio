@@ -2,17 +2,9 @@
 import { ref } from 'vue'
 import ContactBar from './ContactBar.vue'
 import { contacts, personalInfo } from '@/content/portfolio'
-import {
-  IconArrowUpRight,
-  IconClock,
-  IconFileCvFilled,
-  IconUserCircle,
-} from '@tabler/icons-vue'
+import { IconArrowUpRight, IconClock, IconFileCvFilled, IconUserCircle } from '@tabler/icons-vue'
 
 const avatarError = ref(false)
-const handleAvatarError = () => {
-  avatarError.value = true
-}
 </script>
 
 <template>
@@ -39,7 +31,7 @@ const handleAvatarError = () => {
           :src="personalInfo.avatar"
           :alt="personalInfo.name + ' ' + personalInfo.lastName"
           fetchpriority="high"
-          @error="handleAvatarError"
+          @error="avatarError = true"
         />
         <div
           v-else

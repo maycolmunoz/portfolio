@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomePage from '@/pages/HomePage.vue'
-import BlogList from '@/pages/BlogList.vue'
-import BlogPost from '@/pages/BlogPost.vue'
-import NotFound from '@/pages/NotFound.vue'
+import HomeView from '@/views/HomeView.vue'
+import BlogListView from '@/views/BlogListView.vue'
+import BlogPostView from '@/views/BlogPostView.vue'
+import NotFoundView from '@/views/NotFoundView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -11,22 +11,22 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomePage,
+      component: HomeView,
     },
     {
       path: '/blog',
       name: 'blog',
-      component: BlogList,
+      component: BlogListView,
     },
     {
       path: '/blog/:slug',
       name: 'blog-post',
-      component: BlogPost,
+      component: BlogPostView,
     },
     {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
-      component: NotFound,
+      component: NotFoundView,
     },
   ],
 })

@@ -1,0 +1,71 @@
+@layer components {
+  /* Cards — Neo-brutalism: hard 2px solid border with crisp hard shadow */
+  .card {
+    background-color: var(--color-paper-white);
+    border: 2px solid var(--color-carbon);
+    box-shadow: 4px 4px 0px 0px var(--color-carbon);
+    border-radius: var(--radius-card);
+  }
+
+  /* Sticker / Badges — flat, upright, high-contrast border */
+  .sticker {
+    border: 2px solid var(--color-carbon);
+    border-radius: 10px;
+  }
+
+  /* Pills — nav, tags, ghost buttons with crisp borders */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid var(--color-carbon);
+    border-radius: 9999px;
+    background-color: var(--color-paper-white);
+    color: var(--color-carbon);
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.032em;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .pill:hover {
+    background-color: var(--color-carbon);
+    color: var(--color-paper-white);
+  }
+
+  /* Filled CTA — bold neo-brutalist button with hard shadow */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid var(--color-carbon);
+    box-shadow: 3px 3px 0px 0px var(--color-carbon);
+    border-radius: 9999px;
+    background-color: var(--color-carbon);
+    color: var(--color-paper-white);
+    padding: 0.65rem 1.2rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.032em;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background-color: #262626;
+  }
+  .dark .btn:hover {
+    background-color: #d4d4d4;
+  }
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px var(--color-carbon);
+  }
+
+  .label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.032em;
+    text-transform: uppercase;
+  }
+}

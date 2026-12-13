@@ -1,0 +1,32 @@
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background-color: var(--color-console-canvas);
+    color: var(--color-carbon);
+    font-family: var(--font-body);
+    letter-spacing: -0.01em;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+}
+
+::selection {
+  background: var(--color-carbon);
+  color: var(--color-paper-white);
+}
+
+*:focus-visible {
+  outline: 3px solid var(--color-carbon);
+  outline-offset: 3px;
+}

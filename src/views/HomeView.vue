@@ -2,11 +2,11 @@
 import { ref } from 'vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { site } from '@/content/site'
-import AboutMe from '@/components/sections/AboutMe.vue'
-import Stack from '@/components/sections/Stack.vue'
-import Projects from '@/components/sections/Projects.vue'
-import Education from '@/components/sections/Education.vue'
-import Experience from '@/components/sections/Experience.vue'
+import AboutMe from '@/components/home/AboutMe.vue'
+import Stack from '@/components/home/Stack.vue'
+import Projects from '@/components/home/Projects.vue'
+import Education from '@/components/home/Education.vue'
+import Experience from '@/components/home/Experience.vue'
 
 defineOptions({ name: 'home' })
 

@@ -1,48 +1,74 @@
-# Portfolio
+# Portfolio — Maycol Muñoz
 
 ![Screenshot](./_docs/Screenshot.png)
 
-## Recommended IDE Setup
+Portafolio personal y blog de Maycol Muñoz, desarrollador full stack. SPA en Vue 3, Vite y TypeScript, desplegada en Netlify.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Stack
 
-## Recommended Browser Setup
+- Vue 3 + Vue Router
+- Vite + TypeScript
+- Tailwind CSS 4 (configuración CSS-first en `src/assets/`)
+- `@unhead/vue` para metadatos y `marked` para el blog
+- Vitest, ESLint + oxlint y Prettier
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Requisitos
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-Requires Node `^22.12.0 || ^24.0.0 || >=26.0.0` and pnpm.
+Node `^22.12.0 || ^24.0.0 || >=26.0.0` y pnpm.
 
 ```sh
 pnpm install
 pnpm run dev
 ```
 
-## Scripts
+## Comandos
 
-| Command | Description |
+| Comando | Descripción |
 | --- | --- |
-| `pnpm run dev` | Development server |
-| `pnpm run build` | Type-check and production build |
-| `pnpm run preview` | Preview the production build |
+| `pnpm run dev` | Servidor de desarrollo |
+| `pnpm run build` | Type-check y build de producción |
+| `pnpm run preview` | Previsualiza el build |
 | `pnpm run type-check` | `vue-tsc --build` |
-| `pnpm run lint` | Run oxlint and ESLint without fixing |
-| `pnpm run lint:fix` | Run both linters with `--fix` |
-| `pnpm test` | Run the Vitest suite |
-| `pnpm run format` | Format code files with Prettier |
-| `pnpm run format:check` | Check formatting without writing |
-| `pnpm run cv` | Regenerate `public/cv.pdf` from `_docs/cv.typ` |
+| `pnpm run lint` | oxlint y ESLint sin corregir |
+| `pnpm run lint:fix` | Ambos linters con `--fix` |
+| `pnpm test` | Suite de Vitest |
+| `pnpm run format` | Formatea el código con Prettier |
+| `pnpm run format:check` | Comprueba el formato |
+| `pnpm run cv` | Regenera `public/cv.pdf` desde `_docs/cv.typ` |
+
+## Contenido
+
+- `src/content/portfolio.ts`: perfil, contacto, stack, experiencia, educación y proyectos.
+- `src/content/site.ts`: nombre, URL, descripción y redes para SEO.
+- `src/content/blog/<slug>.md`: un archivo por artículo. El nombre del archivo es el slug y el frontmatter es estricto:
+
+```md
+---
+title: Título del artículo
+date: 2026-01-31
+tags: Laravel, Vue
+excerpt: Resumen corto.
+---
+```
+
+- `_docs/cv.typ`: fuente del CV en Typst.
+
+## Estructura
+
+```text
+src/
+  assets/          Tokens, base, componentes y estilos del blog
+  components/      Componentes globales y de la home
+  composables/     usePageMeta y useTheme
+  content/         Datos del portafolio y posts del blog
+  lib/             Utilidades puras (fechas, sitemap, frontmatter)
+  views/           Páginas de Vue Router
+  router/          Definición de rutas
+vite/plugins/      Plugins de build (metadatos y sitemap)
+```
+
+Las instrucciones para agentes y las particularidades del contenido están en `AGENTS.md`. La referencia visual está en `_docs/design.md`.
+
+## Deploy
+
+Netlify ejecuta `pnpm run build` y publica `dist/`. El fallback de la SPA está en `public/_redirects`; el sitemap y `robots.txt` se generan en el build.

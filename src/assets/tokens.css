@@ -1,0 +1,25 @@
+/* Neo-Brutalist Black & White — style reference (_docs/design.md) */
+@theme {
+  --color-carbon: #000000;
+  --color-paper-white: #ffffff;
+  --color-console-canvas: #e5e5e5;
+  --color-surface-muted: #dcdcdc;
+
+  --font-display: 'Anton', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  --radius-card: 16px;
+  --radius-card-lg: 24px;
+}
+
+/* Dark mode — invert the monochrome tokens. All utilities (text-carbon,
+   bg-paper-white, border-carbon, …) reference these variables, so overriding
+   them here flips the whole site without per-class dark: variants. */
+.dark {
+  color-scheme: dark;
+  --color-carbon: #ffffff;
+  --color-paper-white: #171717;
+  --color-console-canvas: #0a0a0a;
+  --color-surface-muted: #262626;
+}
