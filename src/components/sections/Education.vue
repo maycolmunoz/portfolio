@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { IconSchool } from '@tabler/icons-vue'
+import { IconCertificate, IconSchool } from '@tabler/icons-vue'
 import { education } from '@/content/portfolio'
 </script>
 
 <template>
   <div class="space-y-6">
-    <div v-for="(item, index) in education" :key="item.title" class="card p-5">
+    <div v-for="item in education" :key="item.title" class="card p-5">
       <div class="space-y-3">
         <div class="flex flex-wrap items-center gap-3">
           <span
-            class="sticker size-8 shrink-0 grid place-items-center text-sm font-bold bg-carbon text-paper-white font-mono"
+            class="sticker size-8 shrink-0 grid place-items-center bg-carbon text-paper-white"
             aria-hidden="true"
           >
-            {{ index + 1 }}
+            <IconCertificate class="size-4" />
           </span>
           <h2 class="font-display text-2xl">{{ item.title }}</h2>
           <span class="pill bg-surface-muted text-carbon font-mono text-xs">

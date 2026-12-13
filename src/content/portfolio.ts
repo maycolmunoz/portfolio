@@ -88,7 +88,7 @@ export const personalInfo: PersonalInfo = {
   facts: [
     { label: 'Experiencia', value: '1+ años' },
     { label: 'Estudios', value: 'Ingeniería de Sistemas', ongoing: true },
-    { label: 'Idiomas', value: 'Español nativo · Inglés A2' },
+    { label: 'Idiomas', value: 'Español nativo · Inglés B1' },
   ],
   avatar: 'https://github.com/maycolmunoz.png?size=200',
 }

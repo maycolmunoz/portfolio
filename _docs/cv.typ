@@ -55,4 +55,4 @@ Desarrollador full stack con 1+ años de experiencia en Laravel y Vue. Desarroll
 
 #section("Idiomas")
 
-Español nativo · Inglés A2
+Español nativo · Inglés B1
