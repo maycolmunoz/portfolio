@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { IconCertificate, IconSchool } from '@tabler/icons-vue'
-import { education } from '@/content/portfolio'
+import { education } from '@/features/profile'
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <!-- Static head values are injected from src/content/site.ts by vite/plugins/html-meta.ts. -->
+    <!-- Static head values are injected from src/features/profile/data.ts by vite/plugins/html-meta.ts. -->
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -33,14 +33,7 @@
         "url": %SITE_URL_JSON%,
         "image": %SITE_IMAGE_JSON%,
         "jobTitle": %SITE_JOB_TITLE_JSON%,
-        "knowsAbout": [
-          "Laravel",
-          "Vue",
-          "Livewire",
-          "Tailwind CSS",
-          "Filament",
-          "APIs REST"
-        ],
+        "knowsAbout": %SITE_KNOWS_ABOUT_JSON%,
         "sameAs": %SITE_SAMEAS_JSON%
       }
     </script>

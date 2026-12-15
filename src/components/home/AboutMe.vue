@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import ContactBar from './ContactBar.vue'
-import { contacts, personalInfo } from '@/content/portfolio'
+import { contacts, personalInfo } from '@/features/profile'
 import { IconArrowUpRight, IconClock, IconFileCvFilled, IconUserCircle } from '@tabler/icons-vue'
 
 const avatarError = ref(false)

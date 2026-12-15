@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { site } from '@/content/site'
+import { site } from '@/features/profile'
 import AboutMe from '@/components/home/AboutMe.vue'
 import Stack from '@/components/home/Stack.vue'
 import Projects from '@/components/home/Projects.vue'

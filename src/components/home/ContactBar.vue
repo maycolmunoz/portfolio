@@ -5,7 +5,7 @@ import {
   IconBrandXFilled,
   IconMailFilled,
 } from '@tabler/icons-vue'
-import { contacts } from '@/content/portfolio'
+import { contacts } from '@/features/profile'
 
 const links = [
   { href: contacts.email, icon: IconMailFilled, title: 'Correo' },

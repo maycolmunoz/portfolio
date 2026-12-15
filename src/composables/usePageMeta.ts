@@ -1,6 +1,6 @@
 import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 import { useHead } from '@unhead/vue'
-import { site } from '@/content/site'
+import { site } from '@/features/profile'
 
 type PageType = 'website' | 'article'
 

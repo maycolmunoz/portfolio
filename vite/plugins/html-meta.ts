@@ -1,5 +1,5 @@
 import type { Plugin } from 'vite'
-import { site } from '../../src/content/site'
+import { site } from '../../src/features/profile/data'
 
 const escapeHtml = (value: string | number) =>
   String(value)
@@ -29,6 +29,7 @@ export function htmlMeta(): Plugin {
           .replaceAll('%SITE_NAME_JSON%', toJson(site.name))
           .replaceAll('%SITE_IMAGE_JSON%', toJson(site.image))
           .replaceAll('%SITE_JOB_TITLE_JSON%', toJson(site.jobTitle))
+          .replaceAll('%SITE_KNOWS_ABOUT_JSON%', toJson(site.knowsAbout))
           .replaceAll(
             '%SITE_SAMEAS_JSON%',
             toJson([site.social.github, site.social.linkedin, site.social.x]),

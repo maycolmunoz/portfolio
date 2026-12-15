@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { IconBriefcase, IconMapPin } from '@tabler/icons-vue'
-import { experience } from '@/content/portfolio'
+import { experience } from '@/features/profile'
 </script>
 
 <template>

@@ -3,8 +3,8 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { IconArrowLeft, IconArrowRight } from '@tabler/icons-vue'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { getPost, sortedBlogPosts } from '@/content/blog'
-import { site } from '@/content/site'
+import { getPost, sortedBlogPosts } from '@/features/blog'
+import { site } from '@/features/profile'
 import { formatDate } from '@/lib/date'
 
 const route = useRoute()

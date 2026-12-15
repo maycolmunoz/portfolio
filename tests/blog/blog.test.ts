@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { parsePost } from '@/lib/blog-frontmatter'
-import { getPost, sortedBlogPosts } from './blog'
+import { parsePost } from '@/features/blog/frontmatter'
+import { getPost, sortedBlogPosts } from '@/features/blog'
 
 const frontmatter = (fields: string) => `---\n${fields}\n---\n\nCuerpo\n`
 
@@ -51,7 +51,7 @@ describe('parsePost', () => {
 })
 
 describe('blog posts', () => {
-  it('parses every markdown file in src/content/blog', () => {
+  it('parses every markdown file in src/features/blog/posts', () => {
     expect(sortedBlogPosts.length).toBeGreaterThan(0)
 
     for (const post of sortedBlogPosts) {

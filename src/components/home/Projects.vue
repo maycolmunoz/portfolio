@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { IconArrowUpRight, IconStarFilled, IconMoonStars } from '@tabler/icons-vue'
-import { projects } from '@/content/portfolio'
+import { projects } from '@/features/profile'
 </script>
 
 <template>
@@ -9,8 +9,8 @@ import { projects } from '@/content/portfolio'
       <div class="space-y-4">
         <div class="relative rounded-card overflow-hidden border-2 border-carbon">
           <img
-            v-if="project.img"
-            :src="project.img"
+            v-if="project.image"
+            :src="project.image"
             :alt="project.title"
             loading="lazy"
             class="w-full aspect-video object-cover"

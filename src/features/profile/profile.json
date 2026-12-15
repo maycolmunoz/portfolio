@@ -1,0 +1,140 @@
+{
+  "person": {
+    "firstName": "Maycol",
+    "lastName": "Muñoz",
+    "role": "Desarrollador Full Stack",
+    "summary": "Desarrollador full stack con experiencia en PHP/Laravel y Vue. Construyo aplicaciones web, APIs REST y paneles de administración con foco en rendimiento y seguridad. He liderado técnicamente proyectos y desarrollado productos SaaS y proyectos open source.",
+    "email": "macarny4@gmail.com",
+    "links": {
+      "github": "https://github.com/maycolmunoz",
+      "linkedin": "https://www.linkedin.com/in/maycolmunoz/",
+      "x": "https://x.com/mmunozlab"
+    },
+    "primarySkills": ["laravel", "vue"],
+    "languages": [
+      { "id": "spanish", "name": "Español", "level": "nativo" },
+      { "id": "english", "name": "Inglés", "level": "B1" }
+    ]
+  },
+  "site": {
+    "url": "https://mmunoz.netlify.app",
+    "locale": "es_CO",
+    "twitterCard": "summary",
+    "imageWidth": 400,
+    "imageHeight": 400
+  },
+  "skills": {
+    "categories": [
+      { "id": "backend", "title": "Backend" },
+      { "id": "frontend", "title": "Frontend" },
+      { "id": "tools", "title": "Herramientas" },
+      { "id": "architecture", "title": "Arquitectura" }
+    ],
+    "items": [
+      { "id": "php", "name": "PHP", "category": "backend" },
+      { "id": "laravel", "name": "Laravel", "category": "backend" },
+      { "id": "livewire", "name": "Livewire", "category": "backend" },
+      { "id": "filament", "name": "Filament", "category": "backend" },
+      { "id": "moonshine", "name": "MoonShine", "category": "backend" },
+      { "id": "rest-api", "name": "APIs REST", "category": "backend" },
+      { "id": "jwt", "name": "JWT", "category": "backend" },
+      { "id": "java", "name": "Java", "category": "backend" },
+      { "id": "csharp", "name": "C#", "category": "backend" },
+      { "id": "python", "name": "Python", "category": "backend" },
+      { "id": "vue", "name": "Vue", "category": "frontend" },
+      { "id": "react", "name": "React", "category": "frontend" },
+      { "id": "javascript", "name": "JavaScript", "category": "frontend" },
+      { "id": "inertia", "name": "Inertia.js", "category": "frontend" },
+      { "id": "blade", "name": "Blade", "category": "frontend" },
+      { "id": "html", "name": "HTML", "category": "frontend" },
+      { "id": "css", "name": "CSS", "category": "frontend" },
+      { "id": "tailwind", "name": "Tailwind CSS", "category": "frontend" },
+      { "id": "alpine", "name": "Alpine.js", "category": "frontend" },
+      { "id": "bootstrap", "name": "Bootstrap", "category": "frontend" },
+      { "id": "mysql", "name": "MySQL", "category": "backend" },
+      { "id": "postgresql", "name": "PostgreSQL", "category": "backend" },
+      { "id": "git", "name": "Git", "category": "tools" },
+      { "id": "github", "name": "GitHub", "category": "tools" },
+      { "id": "docker", "name": "Docker", "category": "tools" },
+      { "id": "vite", "name": "Vite", "category": "tools" },
+      { "id": "linux", "name": "Linux", "category": "tools" },
+      { "id": "clean-architecture", "name": "Clean Architecture", "category": "architecture" },
+      { "id": "multitenant", "name": "Multitenant", "category": "architecture" },
+      { "id": "rbac", "name": "RBAC", "category": "architecture" }
+    ]
+  },
+  "experience": [
+    {
+      "id": "innovadev",
+      "company": "InnovaDev Solutions",
+      "location": "Remoto",
+      "role": "Desarrollador y Líder Técnico de Proyectos",
+      "start": "2025-01",
+      "end": "2026-05",
+      "bullets": [
+        "Lideré técnicamente proyectos de desarrollo web.",
+        "Desarrollé un producto SaaS propio en PHP y Laravel.",
+        "Implementé paneles de administración con Filament para centralizar la gestión interna.",
+        "Construí interfaces con Blade, Tailwind CSS y Alpine.js; gestioné el código con Git y GitHub."
+      ],
+      "testimonial": {
+        "quote": "Dejó su huella gracias a su nivel de compromiso, su disposición retadora ante los problemas y una responsabilidad brutal dentro de los procesos de nuestra organización.",
+        "source": "Certificación laboral · InnovaDev Solutions"
+      }
+    }
+  ],
+  "education": [
+    {
+      "id": "systems-engineering",
+      "title": "Ingeniería de Sistemas",
+      "institution": "Universidad Nacional Abierta y a Distancia (UNAD)",
+      "start": "2022",
+      "end": null,
+      "description": "Formación virtual en ingeniería de software, sistemas de información y gestión de proyectos de TI. Programa de 149 créditos con acreditación de alta calidad."
+    },
+    {
+      "id": "oracle-next-education",
+      "title": "Oracle Next Education (ONE) · Front End",
+      "institution": "Alura",
+      "start": "2023-01",
+      "end": "2023-04",
+      "description": "Programa de 6 formaciones y 343 horas, completado en abril de 2023. Incluye fundamentos de programación, frontend y React."
+    },
+    {
+      "id": "web-applications-diploma",
+      "title": "Diplomado en Desarrollo de Aplicaciones Web",
+      "institution": "Universidad Tecnológica de Pereira (UTP)",
+      "start": "2022-04",
+      "end": "2022-12",
+      "description": "Diplomado de 200 horas, parte de Misión TIC 2022 Ruta 2 (MinTIC). El programa completo sumó 800 horas en cuatro ciclos."
+    }
+  ],
+  "projects": [
+    {
+      "id": "orion",
+      "title": "Orion",
+      "stars": 17,
+      "image": "https://github.com/maycolmunoz/orion/blob/main/_docs/image.png?raw=true",
+      "description": "Starter kit open source para paneles de administración en Laravel con MoonShine. Trae RBAC, módulos desacoplados e instalación guiada para empezar por el dominio y no por la base.",
+      "repository": "https://github.com/maycolmunoz/orion"
+    },
+    {
+      "id": "aventuro",
+      "title": "Aventuro",
+      "stars": 6,
+      "image": "https://github.com/maycolmunoz/aventuro/blob/main/_docs/front/home.webp?raw=true",
+      "description": "Agencia de viajes con API REST en Laravel y SPA en Vue. Los usuarios exploran paquetes en un mapa interactivo, reservan y gestionan su cuenta con JWT.",
+      "repository": "https://github.com/maycolmunoz/aventuro",
+      "link": "https://youtu.be/LnFg3o0-9lM"
+    },
+    {
+      "id": "comprana",
+      "title": "Comprana",
+      "stars": 1,
+      "image": "https://github.com/maycolmunoz/comprana/blob/main/_docs/imgs/inicio.webp?raw=true",
+      "description": "E-commerce de víveres con catálogo, carrito y checkout con MercadoPago. Laravel + Livewire en la tienda, Filament para la administración y factura PDF automática al aprobar el pago.",
+      "repository": "https://github.com/maycolmunoz/comprana",
+      "link": "https://youtu.be/gkjH6Vorwv8"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-import { parsePost, type ParsedPost } from '@/lib/blog-frontmatter'
+import { parsePost, type ParsedPost } from '@/features/blog/frontmatter'
 
-const rawModules = import.meta.glob('./blog/*.md', {
+const rawModules = import.meta.glob('./posts/*.md', {
   eager: true,
   query: '?raw',
   import: 'default',
@@ -8,7 +8,7 @@ const rawModules = import.meta.glob('./blog/*.md', {
 
 const posts = new Map<string, ParsedPost>()
 for (const [path, raw] of Object.entries(rawModules)) {
-  const post = parsePost(path.slice('./blog/'.length, -'.md'.length), raw)
+  const post = parsePost(path.slice('./posts/'.length, -'.md'.length), raw)
   posts.set(post.meta.slug, post)
 }
 

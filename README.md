@@ -26,7 +26,7 @@ pnpm run dev
 | Comando | Descripción |
 | --- | --- |
 | `pnpm run dev` | Servidor de desarrollo |
-| `pnpm run build` | Type-check y build de producción |
+| `pnpm run build` | Type-check, regeneración del CV y build de producción |
 | `pnpm run preview` | Previsualiza el build |
 | `pnpm run type-check` | `vue-tsc --build` |
 | `pnpm run lint` | oxlint y ESLint sin corregir |
@@ -34,13 +34,13 @@ pnpm run dev
 | `pnpm test` | Suite de Vitest |
 | `pnpm run format` | Formatea el código con Prettier |
 | `pnpm run format:check` | Comprueba el formato |
-| `pnpm run cv` | Regenera `public/cv.pdf` desde `_docs/cv.typ` |
+| `pnpm run cv` | Regenera `public/cv.pdf` desde `src/features/profile/profile.json` |
 
 ## Contenido
 
-- `src/content/portfolio.ts`: perfil, contacto, stack, experiencia, educación y proyectos.
-- `src/content/site.ts`: nombre, URL, descripción y redes para SEO.
-- `src/content/blog/<slug>.md`: un archivo por artículo. El nombre del archivo es el slug y el frontmatter es estricto:
+- `src/features/profile/profile.json`: única fuente de verdad de los datos públicos del perfil (persona, contacto, idiomas, stack, experiencia, educación, proyectos y configuración del sitio).
+- `src/features/profile/index.ts`: adaptadores de presentación (iconos, datos derivados para la web y metadatos SEO).
+- `src/features/blog/posts/<slug>.md`: un archivo por artículo. El nombre del archivo es el slug y el frontmatter es estricto:
 
 ```md
 ---
@@ -51,20 +51,25 @@ excerpt: Resumen corto.
 ---
 ```
 
-- `_docs/cv.typ`: fuente del CV en Typst.
+- `src/features/profile/cv.ts`: plantilla del CV en Typst. `scripts/generate-cv.mjs` la compila a `public/cv.pdf` usando `profile.json`.
 
 ## Estructura
 
 ```text
 src/
   assets/          Tokens, base, componentes y estilos del blog
-  components/      Componentes globales y de la home
+  components/      Componentes de la home y UI compartida
   composables/     usePageMeta y useTheme
-  content/         Datos del portafolio y posts del blog
-  lib/             Utilidades puras (fechas, sitemap, frontmatter)
+  features/
+    profile/       Perfil canónico, modelo, adaptadores y CV
+    blog/          Posts, frontmatter y carga de artículos
+  lib/             Utilidades puras (fechas y sitemap)
   views/           Páginas de Vue Router
   router/          Definición de rutas
+tests/             Tests de Vitest por dominio
+scripts/           Generación del CV
 vite/plugins/      Plugins de build (metadatos y sitemap)
+_docs/             Referencia visual y captura
 ```
 
 Las instrucciones para agentes y las particularidades del contenido están en `AGENTS.md`. La referencia visual está en `_docs/design.md`.

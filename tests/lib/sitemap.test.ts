@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { renderSitemap } from './sitemap'
+import { renderSitemap } from '@/lib/sitemap'
 
 describe('renderSitemap', () => {
   it('includes the home page, the blog and every post', () => {

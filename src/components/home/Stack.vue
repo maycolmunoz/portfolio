@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { categorizedStack } from '@/content/portfolio'
+import { categorizedStack } from '@/features/profile'
 </script>
 
 <template>
@@ -10,7 +10,7 @@ import { categorizedStack } from '@/content/portfolio'
       class="space-y-4"
     >
       <h2
-        class="font-display text-2xl md:text-3xl border-b-2 border-carbon pb-2 flex items-center gap-3"
+        class="font-display text-2xl md:text-3xl uppercase border-b-2 border-carbon pb-2 flex items-center gap-3"
       >
         <span
           class="sticker size-7 grid place-items-center shrink-0 font-mono text-xs font-bold"
@@ -31,7 +31,7 @@ import { categorizedStack } from '@/content/portfolio'
           class="pill bg-paper-white text-carbon hover:bg-carbon hover:text-paper-white"
         >
           <component :is="tech.icon" class="size-4" stroke-width="2" />
-          <span>{{ tech.name }}</span>
+          <span class="uppercase">{{ tech.name }}</span>
         </div>
       </div>
     </div>

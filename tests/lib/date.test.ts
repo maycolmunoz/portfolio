@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDate } from './date'
+import { formatDate } from '@/lib/date'
 
 describe('formatDate', () => {
   it('runs in a negative UTC offset so the regression is meaningful', () => {
