@@ -13,6 +13,8 @@ Vue 3 + Vite + TypeScript portfolio SPA. Deployed on Netlify.
 - `pnpm run build` — type-check, regenera el CV y ejecuta `vite build`
 - `pnpm run format` — prettier on code files under `src/`, `tests/`, `scripts/` and `vite/`
 - `pnpm run cv` — regenera `public/cv.pdf` desde `src/features/profile/profile.json` (Typst vía `@flukxr/typst-cli`)
+- `pnpm opportunity:cv <carpeta>` — genera un CV de una página y verifica su texto en una carpeta de oportunidad privada; requiere `typst`, `pdfinfo` y `pdftotext`
+- `pnpm opportunity:track` — lista y gestiona oportunidades en `.private/oportunidades.csv` (`--help` muestra el uso; `OPPORTUNITY_TRACKER_FILE` es solo para tests)
 
 ## Architecture
 
@@ -24,6 +26,7 @@ Vue 3 + Vite + TypeScript portfolio SPA. Deployed on Netlify.
 - `sitemap.xml` and `robots.txt` are generated at build time from the frontmatter of `src/features/blog/posts/*.md` (plugin in `vite/plugins/sitemap.ts`); the build fails if a post's frontmatter is missing or invalid. Don't edit them by hand.
 - Per-route static head for non-JS crawlers requires prerender/SSG, which is not implemented; the SPA updates head tags in the browser.
 - Router uses `createWebHistory`; Netlify SPA fallback lives in `public/_redirects` (`/* /index.html 200`).
+- Private opportunity tooling: `src/features/opportunities/tracker.ts` (model, CSV, validation, sort, table), `scripts/opportunity-cv.mjs`, `scripts/opportunity-track.mjs`, and OpenCode commands in `.opencode/commands/oportunidad.md` and `.opencode/commands/entrevista.md`.
 
 ## Content gotchas
 
@@ -32,3 +35,4 @@ Vue 3 + Vite + TypeScript portfolio SPA. Deployed on Netlify.
 - **A blog post is one file:** `src/features/blog/posts/<slug>.md`, where the filename is the slug. Metadata lives in strict `key: value` frontmatter (no YAML): `title`, `date` (YYYY-MM-DD), `tags` (comma-separated) and `excerpt` are all required, one per line, between `---` lines. Unknown or missing fields fail the tests and the build (`src/features/blog/frontmatter.ts`).
 - Blog copy and most site copy are in **Spanish**; write new content in Spanish.
 - Content images often hotlink from GitHub raw URLs; keep that pattern.
+- **Private data stays in `.private/`:** offers, tailored CVs/letters, the tracker CSV, interview notes and the story bank belong there. `.private/` is git-ignored and outside `src/`, `public/` and `dist/`; never copy it into the app, commit it or force-add it. Keep files owner-only on Unix (`chmod -R go-rwx .private`) and use fake data in tests.

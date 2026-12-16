@@ -14,7 +14,7 @@ Portafolio personal y blog de Maycol Muñoz, desarrollador full stack. SPA en Vu
 
 ## Requisitos
 
-Node `^22.12.0 || ^24.0.0 || >=26.0.0` y pnpm.
+Node `^22.12.0 || ^24.0.0 || >=26.0.0`, pnpm y, para generar CV a medida, `pdfinfo` y `pdftotext` (Poppler).
 
 ```sh
 pnpm install
@@ -35,6 +35,8 @@ pnpm run dev
 | `pnpm run format` | Formatea el código con Prettier |
 | `pnpm run format:check` | Comprueba el formato |
 | `pnpm run cv` | Regenera `public/cv.pdf` desde `src/features/profile/profile.json` |
+| `pnpm opportunity:cv <carpeta>` | Genera y verifica un CV de una página dentro de una oportunidad privada |
+| `pnpm opportunity:track` | Lista y gestiona las oportunidades privadas de `.private/oportunidades.csv` |
 
 ## Contenido
 
@@ -53,6 +55,14 @@ excerpt: Resumen corto.
 
 - `src/features/profile/cv.ts`: plantilla del CV en Typst. `scripts/generate-cv.mjs` la compila a `public/cv.pdf` usando `profile.json`.
 
+## Herramientas privadas
+
+- Todo lo privado vive en `.private/` (ignorado por git y fuera del build y de `dist/`): ofertas, CV y cartas a medida, tracker y notas de entrevistas. No lo copies a `src/` ni a `public/` ni lo añadas a git.
+- `/oportunidad <empleo|cliente> <URL o texto>` evalúa una oferta o brief y crea los documentos privados en `.private/oportunidades/<fecha>-<slug>/`.
+- `/entrevista preparar|practicar|registrar <id> [etapa]` prepara, simula o registra entrevistas y mantiene el banco de historias en `.private/entrevistas/historias.md`.
+- `pnpm opportunity:track --help` muestra el uso del tracker; `pnpm opportunity:track` lista las oportunidades abiertas y `list --todas` incluye las cerradas.
+- En sistemas Unix, restringe los permisos de esos archivos con `chmod -R go-rwx .private`.
+
 ## Estructura
 
 ```text
@@ -63,11 +73,13 @@ src/
   features/
     profile/       Perfil canónico, modelo, adaptadores y CV
     blog/          Posts, frontmatter y carga de artículos
+    opportunities/ Modelo, CSV, validación y tabla del tracker privado
   lib/             Utilidades puras (fechas y sitemap)
   views/           Páginas de Vue Router
   router/          Definición de rutas
 tests/             Tests de Vitest por dominio
-scripts/           Generación del CV
+scripts/           Generación del CV y scripts de oportunidades privadas
+.opencode/commands/ Comandos de OpenCode para oportunidades y entrevistas
 vite/plugins/      Plugins de build (metadatos y sitemap)
 _docs/             Referencia visual y captura
 ```

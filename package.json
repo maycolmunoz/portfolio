@@ -13,6 +13,8 @@
     "lint:fix": "oxlint --fix && eslint . --fix --cache",
     "test": "TZ=America/Bogota vitest run",
     "cv": "node scripts/generate-cv.mjs",
+    "opportunity:cv": "node scripts/opportunity-cv.mjs",
+    "opportunity:track": "node scripts/opportunity-track.mjs",
     "format": "prettier --write --experimental-cli \"src/**/*.{ts,vue,css}\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"vite/**/*.ts\" \"*.{json,ts}\"",
     "format:check": "prettier --check \"src/**/*.{ts,vue,css}\" \"tests/**/*.ts\" \"scripts/**/*.mjs\" \"vite/**/*.ts\" \"*.{json,ts}\""
   },
