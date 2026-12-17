@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import ContactBar from './ContactBar.vue'
-import { contacts, personalInfo } from '@/features/profile'
-import { IconArrowUpRight, IconClock, IconFileCvFilled, IconUserCircle } from '@tabler/icons-vue'
+import { personalInfo } from '@/features/profile'
+import { IconClock, IconUserCircle } from '@tabler/icons-vue'
 
 const avatarError = ref(false)
 </script>
@@ -65,23 +65,6 @@ const avatarError = ref(false)
           </dd>
         </template>
       </dl>
-
-      <a
-        :href="contacts.cv"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center gap-3 border-2 border-carbon rounded-card p-2.5 hover:bg-surface-muted"
-        aria-label="Currículum"
-      >
-        <span class="sticker bg-carbon text-paper-white size-10 grid place-items-center shrink-0">
-          <IconFileCvFilled class="size-5" />
-        </span>
-        <div class="min-w-0 flex-1">
-          <h2 class="font-display text-xl leading-none">Currículum</h2>
-          <p class="text-xs text-carbon/60 truncate mt-1">PDF · una página</p>
-        </div>
-        <IconArrowUpRight class="size-5 shrink-0" />
-      </a>
     </div>
 
     <div class="border-t-2 border-carbon bg-surface-muted px-5 py-3 shrink-0">

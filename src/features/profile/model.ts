@@ -46,6 +46,7 @@ export interface Skill {
 
 export interface ExperienceItem {
   id: string
+  employment?: boolean
   company: string
   location: string
   role: string
@@ -238,12 +239,34 @@ function monthIndex(point: string): number {
 
 export function formatExperienceYears(items: ExperienceItem[], now = new Date()): string {
   const currentMonth = now.getFullYear() * 12 + now.getMonth()
-  const months = items.reduce((total, item) => {
-    const end = item.end === null ? currentMonth : monthIndex(item.end)
-    return total + Math.max(0, end - monthIndex(item.start) + 1)
-  }, 0)
+  const ranges = items
+    .map(
+      (item) =>
+        [monthIndex(item.start), item.end === null ? currentMonth : monthIndex(item.end)] as const,
+    )
+    .filter(([start, end]) => end >= start)
+    .sort(([a], [b]) => a - b)
+
+  let months = 0
+  let rangeStart = -1
+  let rangeEnd = -1
+  for (const [start, end] of ranges) {
+    if (rangeStart === -1) {
+      rangeStart = start
+      rangeEnd = end
+    } else if (start <= rangeEnd + 1) {
+      rangeEnd = Math.max(rangeEnd, end)
+    } else {
+      months += rangeEnd - rangeStart + 1
+      rangeStart = start
+      rangeEnd = end
+    }
+  }
+  if (rangeStart !== -1) months += rangeEnd - rangeStart + 1
+
   const years = Math.floor(months / 12)
-  return years < 1 ? 'Menos de 1 año' : `${years}+ años`
+  if (years < 1) return 'Menos de 1 año'
+  return `${years}+ ${years === 1 ? 'año' : 'años'}`
 }
 
 export function formatLanguages(profile: Profile): string {
@@ -254,8 +277,13 @@ export function formatLanguages(profile: Profile): string {
 
 export function deriveProfileFacts(profile: Profile, now = new Date()): ProfileFact[] {
   const currentEducation = profile.education.find((item) => item.end === null)
+  const employment = profile.experience.filter((item) => item.employment !== false)
   const facts: ProfileFact[] = [
-    { label: 'Experiencia', value: formatExperienceYears(profile.experience, now) },
+    { label: 'Experiencia', value: `${formatExperienceYears(employment, now)} laboral` },
+    {
+      label: 'Trayectoria',
+      value: `${formatExperienceYears(profile.experience, now)} construyendo`,
+    },
     {
       label: 'Stack',
       value: getPrimarySkills(profile)

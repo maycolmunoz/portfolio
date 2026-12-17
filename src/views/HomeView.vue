@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { site } from '@/features/profile'
+import { contacts, site } from '@/features/profile'
+import { IconArrowUpRight, IconFileCvFilled } from '@tabler/icons-vue'
 import AboutMe from '@/components/home/AboutMe.vue'
 import Stack from '@/components/home/Stack.vue'
 import Projects from '@/components/home/Projects.vue'
@@ -46,8 +47,27 @@ function onTabKeydown(event: KeyboardEvent, index: number) {
   <div
     class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 px-4 sm:px-6 lg:px-8 py-8 relative"
   >
-    <aside class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-8 self-start">
+    <aside class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-8 self-start space-y-4">
       <AboutMe />
+      <a
+        :href="contacts.cv"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card rounded-card-lg flex items-center gap-3 p-4 hover:bg-surface-muted"
+        aria-label="Currículum (PDF, una página)"
+      >
+        <span
+          class="sticker bg-carbon text-paper-white size-10 grid place-items-center shrink-0"
+          aria-hidden="true"
+        >
+          <IconFileCvFilled class="size-5" />
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="font-display text-xl leading-none block">Currículum</span>
+          <span class="text-xs text-carbon/60 truncate mt-1 block">PDF · una página</span>
+        </span>
+        <IconArrowUpRight class="size-5 shrink-0" aria-hidden="true" />
+      </a>
     </aside>
 
     <section class="lg:col-span-7 xl:col-span-8 space-y-4">

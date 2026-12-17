@@ -81,6 +81,20 @@
         "quote": "Dejó su huella gracias a su nivel de compromiso, su disposición retadora ante los problemas y una responsabilidad brutal dentro de los procesos de nuestra organización.",
         "source": "Certificación laboral · InnovaDev Solutions"
       }
+    },
+    {
+      "id": "independiente",
+      "employment": false,
+      "company": "Desarrollo independiente y open source",
+      "location": "Remoto",
+      "role": "Desarrollador Full Stack",
+      "start": "2022-01",
+      "end": null,
+      "bullets": [
+        "Desarrollo productos web con Laravel, Livewire y Vue: APIs REST, paneles, checkout y reservas.",
+        "Diseño arquitecturas seguras con módulos desacoplados, RBAC, JWT y multitenant.",
+        "Construyo y mantengo proyectos open source y personales: arquitectura, código y documentación."
+      ]
     }
   ],
   "education": [
@@ -115,7 +129,7 @@
       "title": "Orion",
       "stars": 17,
       "image": "https://github.com/maycolmunoz/orion/blob/main/_docs/image.png?raw=true",
-      "description": "Starter kit open source para paneles de administración en Laravel con MoonShine. Trae RBAC, módulos desacoplados e instalación guiada para empezar por el dominio y no por la base.",
+      "description": "Starter kit open source en Laravel 13 y MoonShine 4 con RBAC e instalación guiada. Incluye módulos opcionales desacoplados: MoonOrbit (ajustes, medios y actividad) y MoonTenant (multitenant sobre base compartida).",
       "repository": "https://github.com/maycolmunoz/orion"
     },
     {

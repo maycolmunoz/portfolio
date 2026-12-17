@@ -20,7 +20,8 @@ describe('profile', () => {
 
   it('derives About Me facts in the expected order with one source per fact', () => {
     expect(deriveProfileFacts(profile, new Date(2026, 11, 14))).toEqual([
-      { label: 'Experiencia', value: '1+ años' },
+      { label: 'Experiencia', value: '1+ año laboral' },
+      { label: 'Trayectoria', value: '5+ años construyendo' },
       { label: 'Stack', value: 'Laravel · Vue' },
       { label: 'Estudios', value: 'Ingeniería de Sistemas', ongoing: true },
       { label: 'Idiomas', value: 'Español nativo · Inglés B1' },
@@ -30,11 +31,13 @@ describe('profile', () => {
   it('exposes the rendered facts and periods used by the page', () => {
     expect(personalInfo.facts.map((fact) => fact.label)).toEqual([
       'Experiencia',
+      'Trayectoria',
       'Stack',
       'Estudios',
       'Idiomas',
     ])
     expect(experience[0]?.period).toBe('01/2025 – 05/2026')
+    expect(experience[1]?.period).toBe('01/2022 – Actualidad')
     expect(education[0]?.period).toBe('2022 – Actualidad')
   })
 
@@ -76,7 +79,31 @@ describe('profile', () => {
     ]
     expect(formatExperienceYears(items, new Date(2024, 5, 1))).toBe('Menos de 1 año')
     items[0]!.end = '2025-01'
-    expect(formatExperienceYears(items, new Date(2025, 5, 1))).toBe('1+ años')
+    expect(formatExperienceYears(items, new Date(2025, 5, 1))).toBe('1+ año')
+  })
+
+  it('does not count overlapping experience periods twice', () => {
+    const items = [
+      {
+        id: 'a',
+        company: 'A',
+        location: 'Remoto',
+        role: 'Dev',
+        start: '2024-07',
+        end: '2025-12',
+        bullets: ['x'],
+      },
+      {
+        id: 'b',
+        company: 'B',
+        location: 'Remoto',
+        role: 'Dev',
+        start: '2025-01',
+        end: '2025-06',
+        bullets: ['x'],
+      },
+    ]
+    expect(formatExperienceYears(items, new Date(2025, 11, 1))).toBe('1+ año')
   })
 
   it('rejects references to unknown skills', () => {
