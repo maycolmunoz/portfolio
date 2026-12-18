@@ -9,6 +9,7 @@ import {
 } from '@/features/profile'
 import {
   deriveProfileFacts,
+  deriveSiteMeta,
   formatExperienceYears,
   validateProfile,
 } from '@/features/profile/model'
@@ -63,6 +64,12 @@ describe('profile', () => {
     expect(site.image).toBe('https://github.com/maycolmunoz.png?size=400')
     expect(site.social).toEqual(profile.person.links)
     expect(site.knowsAbout).toEqual(profile.skills.items.map((skill) => skill.name))
+  })
+
+  it('normalizes a trailing slash in the site URL', () => {
+    const withSlash = structuredClone(profile)
+    withSlash.site.url = `${profile.site.url}/`
+    expect(deriveSiteMeta(withSlash).url).toBe(profile.site.url)
   })
 
   it('calculates experience from structured dates', () => {

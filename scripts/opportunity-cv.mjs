@@ -10,7 +10,7 @@ const jiti = createJiti(import.meta.url)
 const { renderTailoredCvTypst } = await jiti.import(
   fileURLToPath(new URL('../src/features/profile/cv.ts', import.meta.url)),
 )
-const { fullName, validateProfile } = await jiti.import(
+const { fullName, siteUrl, validateProfile } = await jiti.import(
   fileURLToPath(new URL('../src/features/profile/model.ts', import.meta.url)),
 )
 const profile = JSON.parse(readFileSync(join(root, 'src/features/profile/profile.json'), 'utf8'))
@@ -45,12 +45,12 @@ function verifyExtractedText(text, selection) {
     }
   }
 
-  const { person, site } = profile
+  const { person } = profile
   requireText('el nombre', fullName(profile))
   requireText('el correo', person.email)
   requireText('el perfil de LinkedIn', displayUrl(person.links.linkedin))
   requireText('el perfil de GitHub', displayUrl(person.links.github))
-  requireText('el sitio web', `${site.url.replace(/\/$/, '')}/`)
+  requireText('el sitio web', `${siteUrl(profile)}/`)
   for (const heading of ['Perfil', 'Experiencia', 'Habilidades', 'Educación', 'Idiomas']) {
     requireText('la sección', heading)
   }

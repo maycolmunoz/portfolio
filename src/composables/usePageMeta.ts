@@ -18,7 +18,9 @@ export function usePageMeta(
   const path = computed(() => toValue(options?.path))
   const noindex = computed(() => toValue(options?.noindex) ?? false)
   const type = computed(() => toValue(options?.type) ?? 'website')
-  const url = computed(() => (path.value ? new URL(path.value, site.url).href : `${site.url}/`))
+  const url = computed(() =>
+    path.value ? new URL(path.value, `${site.url}/`).href : `${site.url}/`,
+  )
 
   useHead({
     title: pageTitle,

@@ -1,19 +1,22 @@
 <script setup lang="ts">
+import { reactive } from 'vue'
 import { IconArrowUpRight, IconStarFilled, IconMoonStars } from '@tabler/icons-vue'
 import { projects } from '@/features/profile'
+
+const failedImages = reactive(new Set<string>())
 </script>
 
 <template>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div v-for="project in projects" :key="project.title" class="card p-5">
+    <div v-for="project in projects" :key="project.id" class="card p-5">
       <div class="space-y-4">
         <div class="relative rounded-card overflow-hidden border-2 border-carbon">
           <img
-            v-if="project.image"
+            v-if="project.image && !failedImages.has(project.id)"
             :src="project.image"
             :alt="project.title"
-            loading="lazy"
             class="w-full aspect-video object-cover"
+            @error="failedImages.add(project.id)"
           />
           <div
             v-else

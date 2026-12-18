@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { contacts, site } from '@/features/profile'
 import { IconArrowUpRight, IconFileCvFilled } from '@tabler/icons-vue'
@@ -14,19 +14,24 @@ defineOptions({ name: 'home' })
 usePageMeta(site.title, site.description)
 
 const tabs = [
-  { id: 'projects', label: 'Proyectos' },
-  { id: 'experience', label: 'Experiencia' },
-  { id: 'stack', label: 'Stack' },
-  { id: 'education', label: 'Educación' },
+  { id: 'projects', label: 'Proyectos', component: Projects },
+  { id: 'experience', label: 'Experiencia', component: Experience },
+  { id: 'stack', label: 'Stack', component: Stack },
+  { id: 'education', label: 'Educación', component: Education },
 ] as const
 
 type TabId = (typeof tabs)[number]['id']
 
 const activeTab = ref<TabId>('projects')
+const activePanel = computed(
+  () => tabs.find((tab) => tab.id === activeTab.value)?.component ?? Projects,
+)
+const panelRef = ref<HTMLElement | null>(null)
 
 function selectTab(tab: (typeof tabs)[number] | undefined) {
   if (!tab) return
   activeTab.value = tab.id
+  panelRef.value?.scrollTo(0, 0)
   document.getElementById(`tab-${tab.id}`)?.focus()
 }
 
@@ -80,7 +85,7 @@ function onTabKeydown(event: KeyboardEvent, index: number) {
           :aria-selected="activeTab === tab.id"
           aria-controls="panel"
           :tabindex="activeTab === tab.id ? 0 : -1"
-          @click="activeTab = tab.id"
+          @click="selectTab(tab)"
           @keydown="onTabKeydown($event, index)"
           class="btn"
           :class="
@@ -95,15 +100,13 @@ function onTabKeydown(event: KeyboardEvent, index: number) {
 
       <div
         id="panel"
+        ref="panelRef"
         role="tabpanel"
         :aria-labelledby="`tab-${activeTab}`"
         tabindex="0"
         class="card rounded-card-lg p-6 md:p-10 lg:overflow-y-auto lg:h-[75vh] min-h-[420px]"
       >
-        <Projects v-show="activeTab === 'projects'" />
-        <Experience v-show="activeTab === 'experience'" />
-        <Stack v-show="activeTab === 'stack'" />
-        <Education v-show="activeTab === 'education'" />
+        <component :is="activePanel" />
       </div>
     </section>
   </div>

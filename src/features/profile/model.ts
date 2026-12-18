@@ -196,10 +196,15 @@ export function avatarUrl(profile: Profile, size: number): string {
   return `https://github.com/${githubHandle(profile)}.png?size=${size}`
 }
 
+/** Base URL without a trailing slash, so callers can append `/` safely. */
+export function siteUrl(profile: Profile): string {
+  return profile.site.url.replace(/\/$/, '')
+}
+
 export function deriveSiteMeta(profile: Profile): SiteMeta {
   const name = fullName(profile)
   return {
-    url: profile.site.url,
+    url: siteUrl(profile),
     name,
     title: `${name} — ${profile.person.role}`,
     description: profile.person.summary,

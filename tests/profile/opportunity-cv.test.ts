@@ -16,9 +16,9 @@ describe('opportunity CV selection', () => {
     const before = structuredClone(profile)
     const typst = renderTailoredCvTypst(profile, selection)
 
-    expect(typst.indexOf('#strong[Frontend:] Vue, Tailwind CSS')).toBeGreaterThan(-1)
-    expect(typst.indexOf('#strong[Backend:] Laravel')).toBeGreaterThan(
-      typst.indexOf('#strong[Frontend:] Vue, Tailwind CSS'),
+    expect(typst.indexOf('#strong("Frontend:") #("Vue, Tailwind CSS")')).toBeGreaterThan(-1)
+    expect(typst.indexOf('#strong("Backend:") #("Laravel")')).toBeGreaterThan(
+      typst.indexOf('#strong("Frontend:") #("Vue, Tailwind CSS")'),
     )
     expect(typst).not.toContain('PHP, Laravel')
     expect(typst).not.toContain('Java')
@@ -42,7 +42,7 @@ describe('opportunity CV selection', () => {
 
     expect(typst).not.toContain('#section("Proyectos")')
     expect(typst).not.toContain('Orion')
-    expect(typst).toContain('#strong[Backend:] Laravel')
+    expect(typst).toContain('#strong("Backend:") #("Laravel")')
   })
 
   it('rejects malformed, duplicate or unknown ids', () => {

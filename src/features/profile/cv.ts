@@ -1,11 +1,19 @@
-import { formatLanguages, formatPeriod, fullName, getPrimarySkills, type Profile } from './model'
-
-function escapeMarkup(value: string): string {
-  return value.replace(/[\\#$*_@<>[\]`]/g, '\\$&')
-}
+import {
+  formatLanguages,
+  formatPeriod,
+  fullName,
+  getPrimarySkills,
+  siteUrl,
+  type Profile,
+} from './model'
 
 function typstString(value: string): string {
   return `"${value.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`
+}
+
+/** Shows data as literal text: inside a Typst string, markup is never parsed. */
+function text(value: string): string {
+  return `#(${typstString(value)})`
 }
 
 function displayUrl(url: string): string {
@@ -54,62 +62,62 @@ export function validateOpportunityCvSelection(
 }
 
 function renderCvDocument(profile: Profile, selection?: OpportunityCvSelection): string {
-  const { person, site, skills, experience, education } = profile
+  const { person, skills, experience, education } = profile
   const name = fullName(profile).toLocaleUpperCase('es')
   const primaryStack = getPrimarySkills(profile)
     .map((skill) => skill.name)
     .join(' + ')
-  const website = `${site.url.replace(/\/$/, '')}/`
+  const website = `${siteUrl(profile)}/`
 
-  let skillLines: string
-  let projectsBlock = ''
+  const skillsById = new Map(skills.items.map((skill) => [skill.id, skill]))
+  const categoriesById = new Map(skills.categories.map((category) => [category.id, category]))
+  const groupedSkills = new Map<string, string[]>()
+  const addSkill = (categoryId: string, skillName: string) => {
+    const names = groupedSkills.get(categoryId)
+    if (names) names.push(skillName)
+    else groupedSkills.set(categoryId, [skillName])
+  }
+
   if (selection) {
-    const skillsById = new Map(skills.items.map((skill) => [skill.id, skill]))
-    const categoriesById = new Map(skills.categories.map((category) => [category.id, category]))
-    const groupedSkills = new Map<string, string[]>()
     for (const skillId of selection.skillIds) {
       const skill = skillsById.get(skillId)
       if (!skill) throw new Error(`opportunity CV: unknown skill id "${skillId}"`)
-      const names = groupedSkills.get(skill.category)
-      if (names) names.push(escapeMarkup(skill.name))
-      else groupedSkills.set(skill.category, [escapeMarkup(skill.name)])
-    }
-    skillLines = [...groupedSkills.entries()]
-      .map(([categoryId, names]) => {
-        const category = categoriesById.get(categoryId)
-        if (!category) throw new Error(`opportunity CV: unknown skill category "${categoryId}"`)
-        return `- #strong[${escapeMarkup(category.title)}:] ${names.join(', ')}`
-      })
-      .join('\n')
-
-    if (selection.projectIds.length) {
-      const projectsById = new Map(profile.projects.map((project) => [project.id, project]))
-      const projectLines = selection.projectIds
-        .map((projectId) => {
-          const project = projectsById.get(projectId)
-          if (!project) throw new Error(`opportunity CV: unknown project id "${projectId}"`)
-          return `- #strong[${escapeMarkup(project.title)}] — ${escapeMarkup(project.description)}`
-        })
-        .join('\n')
-      projectsBlock = `#section("Proyectos")\n\n${projectLines}\n\n`
+      addSkill(skill.category, skill.name)
     }
   } else {
-    skillLines = skills.categories
-      .map((category) => {
-        const names = skills.items
-          .filter((skill) => skill.category === category.id)
-          .map((skill) => escapeMarkup(skill.name))
-        return names.length ? `- #strong[${escapeMarkup(category.title)}:] ${names.join(', ')}` : ''
+    for (const category of skills.categories) {
+      for (const skill of skills.items) {
+        if (skill.category === category.id) addSkill(category.id, skill.name)
+      }
+    }
+  }
+
+  const skillLines = [...groupedSkills.entries()]
+    .map(([categoryId, names]) => {
+      const category = categoriesById.get(categoryId)
+      if (!category) throw new Error(`opportunity CV: unknown skill category "${categoryId}"`)
+      return `- #strong(${typstString(`${category.title}:`)}) ${text(names.join(', '))}`
+    })
+    .join('\n')
+
+  let projectsBlock = ''
+  if (selection?.projectIds.length) {
+    const projectsById = new Map(profile.projects.map((project) => [project.id, project]))
+    const projectLines = selection.projectIds
+      .map((projectId) => {
+        const project = projectsById.get(projectId)
+        if (!project) throw new Error(`opportunity CV: unknown project id "${projectId}"`)
+        return `- #strong(${typstString(project.title)}) — ${text(project.description)}`
       })
-      .filter(Boolean)
       .join('\n')
+    projectsBlock = `#section("Proyectos")\n\n${projectLines}\n\n`
   }
 
   const experienceBlocks = experience
     .map((item) => {
-      const bullets = item.bullets.map((bullet) => `- ${escapeMarkup(bullet)}`).join('\n')
+      const bullets = item.bullets.map((bullet) => `- ${text(bullet)}`).join('\n')
       const period = formatPeriod(item.start, item.end)
-      return `#strong[${escapeMarkup(item.company)}] — ${escapeMarkup(item.role)} #h(1fr) ${escapeMarkup(item.location)} · ${escapeMarkup(period)}
+      return `#strong(${typstString(item.company)}) — ${text(item.role)} #h(1fr) ${text(`${item.location} · ${period}`)}
 #v(2pt)
 ${bullets}`
     })
@@ -118,7 +126,7 @@ ${bullets}`
   const educationLines = education
     .map((item) => {
       const period = formatPeriod(item.start, item.end)
-      return `- #strong[${escapeMarkup(item.title)}] — ${escapeMarkup(item.institution)} — ${escapeMarkup(period)}`
+      return `- #strong(${typstString(item.title)}) — ${text(item.institution)} — ${text(period)}`
     })
     .join('\n')
 
@@ -128,23 +136,25 @@ ${bullets}`
 #set par(justify: false)
 #set par(leading: 1.1em)
 
+#context assert(counter(page).final().first() == 1, message: "El CV debe caber en una página")
+
 #align(center)[
-  #text(size: 20pt, weight: "bold", tracking: 0.5pt)[${escapeMarkup(name)}]
+  #text(size: 20pt, weight: "bold", tracking: 0.5pt, ${typstString(name)})
   #v(2pt)
-  #text(size: 11pt, weight: "bold")[${escapeMarkup(person.role)} · ${escapeMarkup(primaryStack)}]
+  #text(size: 11pt, weight: "bold", ${typstString(`${person.role} · ${primaryStack}`)})
   #v(3pt)
   #text(size: 9pt)[
-    #link(${typstString(`mailto:${person.email}`)})[#text(${typstString(person.email)})] #h(.5em) · #h(.5em)
-    #link(${typstString(person.links.linkedin)})[#text(${typstString(displayUrl(person.links.linkedin))})] #h(.5em) · #h(.5em)
-    #link(${typstString(person.links.github)})[#text(${typstString(displayUrl(person.links.github))})]
+    #link(${typstString(`mailto:${person.email}`)}, ${typstString(person.email)}) #h(.5em) · #h(.5em)
+    #link(${typstString(person.links.linkedin)}, ${typstString(displayUrl(person.links.linkedin))}) #h(.5em) · #h(.5em)
+    #link(${typstString(person.links.github)}, ${typstString(displayUrl(person.links.github))})
     #linebreak()
-    #link(${typstString(website)})[#text(${typstString(website)})]
+    #link(${typstString(website)}, ${typstString(website)})
   ]
 ]
 
 #let section(title) = [
   #v(7pt)
-  #text(size: 10pt, weight: "bold", tracking: 0.6pt)[#upper(title)]
+  #text(size: 10pt, weight: "bold", tracking: 0.6pt, upper(title))
   #v(2pt)
   #rect(width: 100%, height: 0.5pt, fill: luma(120))
   #v(3pt)
@@ -152,7 +162,7 @@ ${bullets}`
 
 #section("Perfil")
 
-${escapeMarkup(person.summary)}
+${text(person.summary)}
 
 #section("Experiencia")
 
@@ -168,7 +178,7 @@ ${educationLines}
 
 #section("Idiomas")
 
-${escapeMarkup(formatLanguages(profile))}
+${text(formatLanguages(profile))}
 `
 }
 
