@@ -1,3 +1,5 @@
+import { isIsoDate } from '../../lib/date'
+
 export interface BlogPostMeta {
   slug: string
   title: string
@@ -12,18 +14,6 @@ export interface ParsedPost {
 }
 
 const FIELDS = ['title', 'date', 'tags', 'excerpt'] as const
-
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
-
-function isValidDate(value: string): boolean {
-  if (!DATE_RE.test(value)) return false
-  const [year, month, day] = value.split('-').map(Number)
-  if (year === undefined || month === undefined || day === undefined) return false
-  const date = new Date(Date.UTC(year, month - 1, day))
-  return (
-    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
-  )
-}
 
 function requireField(fields: Map<string, string>, slug: string, key: string): string {
   const value = fields.get(key)
@@ -64,7 +54,7 @@ export function parsePost(slug: string, raw: string): ParsedPost {
     .map((tag) => tag.trim())
     .filter(Boolean)
 
-  if (!isValidDate(date)) throw new Error(`${slug}: invalid date "${date}"`)
+  if (!isIsoDate(date)) throw new Error(`${slug}: invalid date "${date}"`)
   if (!tags.length) throw new Error(`${slug}: no tags`)
 
   return {

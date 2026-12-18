@@ -43,12 +43,7 @@ const failedImages = reactive(new Set<string>())
           </p>
 
           <div class="flex flex-wrap gap-2 pt-1">
-            <a
-              :href="project.repository"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="pill hover:bg-carbon hover:text-paper-white"
-            >
+            <a :href="project.repository" target="_blank" rel="noopener noreferrer" class="pill">
               Código
               <IconArrowUpRight class="size-4" />
             </a>
@@ -57,7 +52,7 @@ const failedImages = reactive(new Set<string>())
               :href="project.link"
               target="_blank"
               rel="noopener noreferrer"
-              class="pill hover:bg-carbon hover:text-paper-white"
+              class="pill"
             >
               Video
               <IconArrowUpRight class="size-4" />

@@ -8,7 +8,7 @@ import {
   sortOpportunities,
   updateOpportunity,
   type Opportunity,
-} from '@/features/opportunities/tracker'
+} from '../../scripts/tracker'
 
 function makeOpportunity(overrides: Partial<Opportunity> = {}): Opportunity {
   return {

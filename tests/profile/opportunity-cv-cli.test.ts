@@ -1,4 +1,3 @@
-/// <reference types="node" />
 import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -7,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
-const script = join(root, 'scripts/opportunity-cv.mjs')
+const script = join(root, 'scripts/opportunity-cv.ts')
 
 function hasCommand(command: string, args: string[]): boolean {
   const result = spawnSync(command, args, { encoding: 'utf8' })

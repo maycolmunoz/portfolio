@@ -1,22 +1,14 @@
-import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { createJiti } from 'jiti'
-
-const jiti = createJiti(import.meta.url)
-const { renderCvTypst } = await jiti.import(
-  fileURLToPath(new URL('../src/features/profile/cv.ts', import.meta.url)),
-)
-const { validateProfile } = await jiti.import(
-  fileURLToPath(new URL('../src/features/profile/model.ts', import.meta.url)),
-)
+import { renderCvTypst } from '../src/features/profile/cv.ts'
+import { profile } from '../src/features/profile/data.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const profilePath = join(root, 'src/features/profile/profile.json')
-const profile = JSON.parse(readFileSync(profilePath, 'utf8'))
-validateProfile(profile)
+const localTypst = join(root, 'node_modules/.bin/typst')
+const typst = existsSync(localTypst) ? localTypst : 'typst'
 
 const workDir = mkdtempSync(join(tmpdir(), 'portfolio-cv-'))
 const typPath = join(workDir, 'cv.typ')
@@ -25,7 +17,7 @@ const tempPath = join(root, 'public', `.cv.${process.pid}.tmp.pdf`)
 
 try {
   writeFileSync(typPath, renderCvTypst(profile))
-  const result = spawnSync('typst', ['compile', typPath, tempPath], {
+  const result = spawnSync(typst, ['compile', typPath, tempPath], {
     cwd: root,
     stdio: 'inherit',
   })

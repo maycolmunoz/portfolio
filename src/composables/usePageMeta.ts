@@ -34,13 +34,8 @@ export function usePageMeta(
       { property: 'og:title', content: pageTitle },
       { property: 'og:description', content: pageDescription },
       { property: 'og:url', content: url },
-      { property: 'og:image', content: site.image },
-      { property: 'og:locale', content: site.locale },
-      { property: 'og:site_name', content: site.name },
-      { name: 'twitter:card', content: site.twitterCard },
       { name: 'twitter:title', content: pageTitle },
       { name: 'twitter:description', content: pageDescription },
-      { name: 'twitter:image', content: site.image },
     ],
     link: () => (noindex.value ? [] : [{ rel: 'canonical', href: url.value }]),
   })

@@ -28,7 +28,7 @@ import { categorizedStack } from '@/features/profile'
         <div
           v-for="tech in category.items"
           :key="tech.name"
-          class="pill bg-paper-white text-carbon hover:bg-carbon hover:text-paper-white"
+          class="pill bg-paper-white text-carbon"
         >
           <component :is="tech.icon" class="size-4" stroke-width="2" />
           <span class="uppercase">{{ tech.name }}</span>

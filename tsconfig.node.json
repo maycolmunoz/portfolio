@@ -4,10 +4,10 @@
   "include": [
     "vite.config.*",
     "vitest.config.*",
-    "cypress.config.*",
-    "playwright.config.*",
     "eslint.config.*",
-    "vite/**/*"
+    "vite/**/*",
+    "scripts/**/*",
+    "tests/**/*"
   ],
   "compilerOptions": {
     // Most tools use transpilation instead of Node.js's native type-stripping.
@@ -16,7 +16,14 @@
     "moduleResolution": "bundler",
 
     // Include Node.js types and avoid accidentally including other `@types/*` packages.
-    "types": ["node"],
+    "types": ["node", "vite/client"],
+
+    // Scripts run with Node's native type-stripping, so relative imports include `.ts`.
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    },
 
     // Disable emitting output during `vue-tsc --build`, which is used for type-checking only.
     "noEmit": true,

@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Fira+Code:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <title>%SITE_TITLE%</title>
@@ -43,7 +43,7 @@
           var saved = localStorage.getItem('portfolio-theme')
           var dark =
             saved === 'dark' ||
-            (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)
+            (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
           if (dark) document.documentElement.classList.add('dark')
         } catch {}
       })()

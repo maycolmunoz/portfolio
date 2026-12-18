@@ -5,7 +5,7 @@ import {
   getPrimarySkills,
   siteUrl,
   type Profile,
-} from './model'
+} from './model.ts'
 
 function typstString(value: string): string {
   return `"${value.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`
@@ -16,7 +16,7 @@ function text(value: string): string {
   return `#(${typstString(value)})`
 }
 
-function displayUrl(url: string): string {
+export function displayUrl(url: string): string {
   const parsed = new URL(url)
   const path = parsed.pathname.replace(/\/$/, '')
   return `${parsed.host.replace(/^www\./, '')}${path}`

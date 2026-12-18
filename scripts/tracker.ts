@@ -1,3 +1,5 @@
+import { isIsoDate } from '../src/lib/date.ts'
+
 export const OPPORTUNITY_MODES = ['empleo', 'cliente'] as const
 export type OpportunityMode = (typeof OPPORTUNITY_MODES)[number]
 
@@ -43,12 +45,6 @@ const COLUMNS: ReadonlyArray<{ header: string; key: keyof Opportunity }> = [
 
 function isClosedStatus(status: OpportunityStatus): boolean {
   return CLOSED_STATUSES.includes(status)
-}
-
-function isIsoDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
-  const date = new Date(`${value}T00:00:00Z`)
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
 }
 
 function validateOpportunity(opportunity: Opportunity): void {

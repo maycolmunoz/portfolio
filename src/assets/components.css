@@ -27,9 +27,11 @@
     font-weight: 700;
     letter-spacing: 0.032em;
     line-height: 1;
+  }
+  :is(a, button).pill {
     cursor: pointer;
   }
-  .pill:hover {
+  :is(a, button).pill:hover {
     background-color: var(--color-carbon);
     color: var(--color-paper-white);
   }

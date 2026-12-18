@@ -21,12 +21,12 @@ Vue 3 + Vite + TypeScript portfolio SPA. Deployed on Netlify.
 - `@` alias → `src` (vite.config.ts + tsconfig).
 - Route components live in `src/views`; components used only by the home live in `src/components/home`; shared UI components live in `src/components/ui`. Tests live in `tests/`, grouped by domain.
 - Tailwind CSS 4 via `@tailwindcss/vite`; config is CSS-first in `src/assets/main.css`, which imports tokens, base, components and blog styles (no `tailwind.config`).
-- Dark mode: `src/composables/useTheme.ts` toggles the `.dark` class on `document.documentElement`; use `dark:` variants.
+- Dark mode: `src/composables/useTheme.ts` toggles the `.dark` class on `document.documentElement`; `src/assets/tokens.css` inverts the `--color-*` tokens under `.dark`, so every utility follows automatically. Use semantic tokens (e.g. `bg-paper-white`, `text-carbon`), not `dark:` variants (Tailwind v4 has no `@custom-variant dark`; `dark:` follows the OS preference and ignores the toggle).
 - SEO/meta via `@unhead/vue` — use `src/composables/usePageMeta.ts` in views (accepts refs/getters). Site metadata is derived from `src/features/profile/profile.json` in `src/features/profile/data.ts`; the static head and JSON-LD values in `index.html` are injected from it by `vite/plugins/html-meta.ts`.
 - `sitemap.xml` and `robots.txt` are generated at build time from the frontmatter of `src/features/blog/posts/*.md` (plugin in `vite/plugins/sitemap.ts`); the build fails if a post's frontmatter is missing or invalid. Don't edit them by hand.
 - Per-route static head for non-JS crawlers requires prerender/SSG, which is not implemented; the SPA updates head tags in the browser.
 - Router uses `createWebHistory`; Netlify SPA fallback lives in `public/_redirects` (`/* /index.html 200`).
-- Private opportunity tooling: `src/features/opportunities/tracker.ts` (model, CSV, validation, sort, table), `scripts/opportunity-cv.mjs`, `scripts/opportunity-track.mjs`, and OpenCode commands in `.opencode/commands/oportunidad.md` and `.opencode/commands/entrevista.md`.
+- Private opportunity tooling: `scripts/tracker.ts` (model, CSV, validation, sort, table), `scripts/opportunity-cv.ts`, `scripts/opportunity-track.ts`, and OpenCode commands in `.opencode/commands/oportunidad.md` and `.opencode/commands/entrevista.md`.
 
 ## Content gotchas
 

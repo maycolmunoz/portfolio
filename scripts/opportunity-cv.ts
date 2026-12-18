@@ -3,20 +3,19 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { createJiti } from 'jiti'
+import {
+  displayUrl,
+  renderTailoredCvTypst,
+  type OpportunityCvSelection,
+} from '../src/features/profile/cv.ts'
+import { profile } from '../src/features/profile/data.ts'
+import { fullName, siteUrl } from '../src/features/profile/model.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const jiti = createJiti(import.meta.url)
-const { renderTailoredCvTypst } = await jiti.import(
-  fileURLToPath(new URL('../src/features/profile/cv.ts', import.meta.url)),
-)
-const { fullName, siteUrl, validateProfile } = await jiti.import(
-  fileURLToPath(new URL('../src/features/profile/model.ts', import.meta.url)),
-)
-const profile = JSON.parse(readFileSync(join(root, 'src/features/profile/profile.json'), 'utf8'))
-validateProfile(profile)
+const localTypst = join(root, 'node_modules/.bin/typst')
+const typst = existsSync(localTypst) ? localTypst : 'typst'
 
-function run(command, args) {
+function run(command: string, args: string[]) {
   const result = spawnSync(command, args, { cwd: root, encoding: 'utf8' })
   if (result.error) {
     throw new Error(`No se pudo ejecutar ${command}: ${result.error.message}`)
@@ -28,18 +27,13 @@ function run(command, args) {
   return result
 }
 
-function displayUrl(url) {
-  const parsed = new URL(url)
-  return `${parsed.host.replace(/^www\./, '')}${parsed.pathname.replace(/\/$/, '')}`
-}
-
-function normalize(value) {
+function normalize(value: string) {
   return value.normalize('NFKC').replace(/\s+/g, ' ').trim().toLocaleLowerCase('es')
 }
 
-function verifyExtractedText(text, selection) {
+function verifyExtractedText(text: string, selection: OpportunityCvSelection) {
   const haystack = normalize(text)
-  function requireText(label, value) {
+  function requireText(label: string, value: string) {
     if (!haystack.includes(normalize(value))) {
       throw new Error(`El texto del PDF no contiene ${label}: "${value}"`)
     }
@@ -82,7 +76,7 @@ function main() {
   const selectionPath = join(opportunityDir, 'seleccion.json')
   if (!existsSync(selectionPath)) throw new Error(`No existe ${selectionPath}`)
 
-  let selection
+  let selection: OpportunityCvSelection
   try {
     selection = JSON.parse(readFileSync(selectionPath, 'utf8'))
   } catch (error) {
@@ -91,13 +85,13 @@ function main() {
     )
   }
 
-  const typst = renderTailoredCvTypst(profile, selection)
+  const typstDocument = renderTailoredCvTypst(profile, selection)
   const workDir = mkdtempSync(join(tmpdir(), 'opportunity-cv-'))
   try {
     const typPath = join(workDir, 'cv.typ')
     const pdfPath = join(workDir, 'cv.pdf')
-    writeFileSync(typPath, typst)
-    run('typst', ['compile', typPath, pdfPath])
+    writeFileSync(typPath, typstDocument)
+    run(typst, ['compile', typPath, pdfPath])
 
     const pages = /^Pages:\s+(\d+)\s*$/m.exec(run('pdfinfo', [pdfPath]).stdout)?.[1]
     if (!pages) throw new Error('pdfinfo no devolvió el número de páginas')

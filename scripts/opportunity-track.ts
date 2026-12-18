@@ -9,20 +9,18 @@ import {
 } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createJiti } from 'jiti'
-
-const root = fileURLToPath(new URL('..', import.meta.url))
-const jiti = createJiti(import.meta.url)
-const {
+import {
   OPPORTUNITY_STATUSES,
   addOpportunity,
   formatOpportunitiesTable,
   parseOpportunities,
   serializeOpportunities,
   updateOpportunity,
-} = await jiti.import(
-  fileURLToPath(new URL('../src/features/opportunities/tracker.ts', import.meta.url)),
-)
+  type Opportunity,
+  type OpportunityChanges,
+} from './tracker.ts'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
 
 const trackerFile = process.env.OPPORTUNITY_TRACKER_FILE
   ? resolve(process.cwd(), process.env.OPPORTUNITY_TRACKER_FILE)
@@ -36,36 +34,41 @@ const USAGE = `Uso:
 
 Estados: ${OPPORTUNITY_STATUSES.join(', ')}`
 
-const UPDATE_FLAGS = {
-  '--modo': 'mode',
-  '--organizacion': 'organization',
-  '--rol': 'role',
-  '--fuente': 'source',
-  '--estado': 'status',
-  '--proximo-paso': 'nextStep',
-  '--fecha': 'followUpDate',
-  '--contacto': 'contact',
-  '--resultado': 'outcome',
+const FIELDS = [
+  { key: 'mode', flag: '--modo', json: 'modo' },
+  { key: 'organization', flag: '--organizacion', json: 'organizacion' },
+  { key: 'role', flag: '--rol', json: 'rol' },
+  { key: 'source', flag: '--fuente', json: 'fuente' },
+  { key: 'status', flag: '--estado', json: 'estado' },
+  { key: 'nextStep', flag: '--proximo-paso', json: 'proximo_paso' },
+  { key: 'followUpDate', flag: '--fecha', json: 'fecha' },
+  { key: 'contact', flag: '--contacto', json: 'contacto' },
+  { key: 'outcome', flag: '--resultado', json: 'resultado' },
+] as const
+
+type FieldKey = (typeof FIELDS)[number]['key']
+
+const ALL_FLAGS = FIELDS.map((field) => field.flag)
+const JSON_KEYS = new Map<string, FieldKey>(FIELDS.map((field) => [field.json, field.key]))
+
+const DEFAULT_FIELDS: Record<FieldKey, string> = {
+  mode: '',
+  organization: '',
+  role: '',
+  source: '',
+  status: 'evaluada',
+  nextStep: '',
+  followUpDate: '',
+  contact: '',
+  outcome: '',
 }
 
-const JSON_FIELDS = {
-  modo: 'mode',
-  organizacion: 'organization',
-  rol: 'role',
-  fuente: 'source',
-  estado: 'status',
-  proximo_paso: 'nextStep',
-  fecha: 'followUpDate',
-  contacto: 'contact',
-  resultado: 'outcome',
-}
-
-function readRows() {
+function readRows(): Opportunity[] {
   if (!existsSync(trackerFile)) return []
   return parseOpportunities(readFileSync(trackerFile, 'utf8'))
 }
 
-function writeRows(rows) {
+function writeRows(rows: Opportunity[]) {
   const directory = dirname(trackerFile)
   mkdirSync(directory, { recursive: true, mode: 0o700 })
   const tempFile = join(directory, `.${basename(trackerFile)}.${process.pid}.tmp`)
@@ -77,10 +80,10 @@ function writeRows(rows) {
   }
 }
 
-function parseFlags(args, allowedFlags) {
-  const flags = {}
+function parseFlags(args: string[], allowedFlags: readonly string[]): Record<string, string> {
+  const flags: Record<string, string> = {}
   for (let index = 0; index < args.length; index += 1) {
-    const flag = args[index]
+    const flag = args[index]!
     if (!flag.startsWith('--') || !allowedFlags.includes(flag)) {
       throw new Error(`Opción desconocida: ${flag}`)
     }
@@ -94,9 +97,9 @@ function parseFlags(args, allowedFlags) {
   return flags
 }
 
-function metadataFromJson(fileArg) {
+function metadataFromJson(fileArg: string): Record<FieldKey, string> {
   const file = resolve(process.cwd(), fileArg)
-  let data
+  let data: unknown
   try {
     data = JSON.parse(readFileSync(file, 'utf8'))
   } catch (error) {
@@ -107,26 +110,28 @@ function metadataFromJson(fileArg) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     throw new Error('El JSON debe ser un objeto')
   }
-  const unknownKeys = Object.keys(data).filter((key) => !(key in JSON_FIELDS))
+  const record = data as Record<string, unknown>
+  const unknownKeys = Object.keys(record).filter((key) => !JSON_KEYS.has(key))
   if (unknownKeys.length) {
     throw new Error(`Campos desconocidos en el JSON: ${unknownKeys.join(', ')}`)
   }
-  for (const [key, value] of Object.entries(data)) {
+  const fields = { ...DEFAULT_FIELDS }
+  for (const [key, value] of Object.entries(record)) {
     if (typeof value !== 'string') {
       throw new Error(`El campo "${key}" del JSON debe ser texto`)
     }
+    fields[JSON_KEYS.get(key)!] = value
   }
-  return {
-    mode: data.modo ?? '',
-    organization: data.organizacion ?? '',
-    role: data.rol ?? '',
-    source: data.fuente ?? '',
-    status: data.estado ?? 'evaluada',
-    nextStep: data.proximo_paso ?? '',
-    followUpDate: data.fecha ?? '',
-    contact: data.contacto ?? '',
-    outcome: data.resultado ?? '',
+  return fields
+}
+
+function fieldsFromFlags(flags: Record<string, string>): Record<FieldKey, string> {
+  const fields = { ...DEFAULT_FIELDS }
+  for (const field of FIELDS) {
+    const value = flags[field.flag]
+    if (value !== undefined) fields[field.key] = value
   }
+  return fields
 }
 
 function todayIso(now = new Date()) {
@@ -136,7 +141,7 @@ function todayIso(now = new Date()) {
   return `${year}-${month}-${day}`
 }
 
-function addCommand(args) {
+function addCommand(args: string[]) {
   const [folderArg, ...flagArgs] = args
   if (!folderArg) throw new Error('Falta la carpeta de la oportunidad')
   const folder = resolve(process.cwd(), folderArg)
@@ -144,50 +149,43 @@ function addCommand(args) {
     throw new Error(`No existe la carpeta ${folder}`)
   }
 
-  const flags = parseFlags(flagArgs, ['--json', ...Object.keys(UPDATE_FLAGS)])
-  let opportunity
+  const flags = parseFlags(flagArgs, ['--json', ...ALL_FLAGS])
+  let fields: Record<FieldKey, string>
 
   if ('--json' in flags) {
     if (Object.keys(flags).length > 1) {
       throw new Error('Usa --json solo, sin otras opciones')
     }
-    opportunity = { id: basename(folder), ...metadataFromJson(flags['--json']) }
+    fields = metadataFromJson(flags['--json']!)
   } else {
     for (const required of ['--modo', '--organizacion', '--rol']) {
       if (!(required in flags)) throw new Error(`Falta la opción ${required}`)
     }
-    opportunity = {
-      id: basename(folder),
-      mode: flags['--modo'],
-      organization: flags['--organizacion'],
-      role: flags['--rol'],
-      source: flags['--fuente'] ?? '',
-      status: flags['--estado'] ?? 'evaluada',
-      nextStep: flags['--proximo-paso'] ?? '',
-      followUpDate: flags['--fecha'] ?? '',
-      contact: flags['--contacto'] ?? '',
-      outcome: flags['--resultado'] ?? '',
-    }
+    fields = fieldsFromFlags(flags)
   }
 
+  const opportunity = { id: basename(folder), ...fields } as Opportunity
   writeRows(addOpportunity(readRows(), opportunity))
   console.log(`Oportunidad registrada: ${opportunity.id}`)
 }
 
-function updateCommand(args) {
+function updateCommand(args: string[]) {
   const [id, ...flagArgs] = args
   if (!id) throw new Error('Falta el id de la oportunidad')
-  const flags = parseFlags(flagArgs, Object.keys(UPDATE_FLAGS))
+  const flags = parseFlags(flagArgs, ALL_FLAGS)
   if (Object.keys(flags).length === 0) throw new Error('No indicaste cambios para actualizar')
 
   const changes = Object.fromEntries(
-    Object.entries(flags).map(([flag, value]) => [UPDATE_FLAGS[flag], value]),
-  )
+    FIELDS.flatMap((field) => {
+      const value = flags[field.flag]
+      return value === undefined ? [] : [[field.key, value]]
+    }),
+  ) as OpportunityChanges
   writeRows(updateOpportunity(readRows(), id, changes))
   console.log(`Oportunidad actualizada: ${id}`)
 }
 
-function listCommand(args) {
+function listCommand(args: string[]) {
   let includeClosed = false
   for (const arg of args) {
     if (arg !== '--todas') throw new Error(`Opción desconocida: ${arg}`)

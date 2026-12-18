@@ -1,4 +1,3 @@
-/// <reference types="node" />
 import {
   existsSync,
   mkdirSync,
@@ -15,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
-const script = join(root, 'scripts/opportunity-track.mjs')
+const script = join(root, 'scripts/opportunity-track.ts')
 
 function withTracker(run: (context: { folder: string; trackerFile: string }) => void) {
   const dir = mkdtempSync(join(tmpdir(), 'opportunity-track-test-'))

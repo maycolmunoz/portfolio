@@ -43,9 +43,7 @@ usePageMeta(`Blog | ${site.name}`, 'Artículos sobre Laravel, Vue, Linux y desar
               </span>
             </div>
 
-            <div class="pill mt-2 hover:bg-carbon hover:text-paper-white">
-              Leer <IconArrowRight class="size-4" />
-            </div>
+            <div class="pill mt-2">Leer <IconArrowRight class="size-4" /></div>
           </RouterLink>
         </article>
       </div>

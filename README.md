@@ -14,7 +14,7 @@ Portafolio personal y blog de Maycol Muñoz, desarrollador full stack. SPA en Vu
 
 ## Requisitos
 
-Node `^22.12.0 || ^24.0.0 || >=26.0.0`, pnpm y, para generar CV a medida, `pdfinfo` y `pdftotext` (Poppler).
+Node `^22.18.0 || ^24.0.0 || >=26.0.0`, pnpm y, para generar CV a medida, `pdfinfo` y `pdftotext` (Poppler).
 
 ```sh
 pnpm install
@@ -53,7 +53,7 @@ excerpt: Resumen corto.
 ---
 ```
 
-- `src/features/profile/cv.ts`: plantilla del CV en Typst. `scripts/generate-cv.mjs` la compila a `public/cv.pdf` usando `profile.json`.
+- `src/features/profile/cv.ts`: plantilla del CV en Typst. `scripts/generate-cv.ts` la compila a `public/cv.pdf` usando `profile.json`.
 
 ## Herramientas privadas
 
@@ -73,12 +73,11 @@ src/
   features/
     profile/       Perfil canónico, modelo, adaptadores y CV
     blog/          Posts, frontmatter y carga de artículos
-    opportunities/ Modelo, CSV, validación y tabla del tracker privado
-  lib/             Utilidades puras (fechas y sitemap)
+  lib/             Utilidades puras (fechas)
   views/           Páginas de Vue Router
   router/          Definición de rutas
 tests/             Tests de Vitest por dominio
-scripts/           Generación del CV y scripts de oportunidades privadas
+scripts/           Generación del CV, tracker y scripts de oportunidades privadas
 .opencode/commands/ Comandos de OpenCode para oportunidades y entrevistas
 vite/plugins/      Plugins de build (metadatos y sitemap)
 _docs/             Referencia visual y captura
