@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconCertificate, IconSchool } from '@tabler/icons-vue'
+import { IconSchool } from '@tabler/icons-vue'
 import { education } from '@/features/profile'
 </script>
 
@@ -7,15 +7,11 @@ import { education } from '@/features/profile'
   <div class="space-y-6">
     <div v-for="item in education" :key="item.title" class="card p-5">
       <div class="space-y-3">
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b-2 border-carbon pb-2">
+          <h2 class="mr-auto font-display text-2xl">{{ item.title }}</h2>
           <span
-            class="sticker size-8 shrink-0 grid place-items-center bg-carbon text-paper-white"
-            aria-hidden="true"
+            class="font-mono text-xs font-medium tracking-[0.032em] text-carbon whitespace-nowrap"
           >
-            <IconCertificate class="size-4" />
-          </span>
-          <h2 class="font-display text-2xl">{{ item.title }}</h2>
-          <span class="pill bg-surface-muted text-carbon font-mono text-xs">
             {{ item.period }}
           </span>
         </div>

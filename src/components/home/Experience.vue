@@ -7,9 +7,11 @@ import { experience } from '@/features/profile'
   <div class="space-y-6">
     <div v-for="(item, index) in experience" :key="index" class="card p-5 md:p-6">
       <div class="space-y-4">
-        <div class="flex flex-wrap items-center gap-3">
-          <h2 class="font-display text-2xl md:text-3xl">{{ item.company }}</h2>
-          <span class="pill bg-surface-muted text-carbon font-mono text-xs">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b-2 border-carbon pb-2">
+          <h2 class="mr-auto font-display text-2xl md:text-3xl">{{ item.company }}</h2>
+          <span
+            class="font-mono text-xs font-medium tracking-[0.032em] text-carbon whitespace-nowrap"
+          >
             {{ item.period }}
           </span>
         </div>
