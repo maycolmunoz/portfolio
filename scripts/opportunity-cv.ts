@@ -1,4 +1,12 @@
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -52,14 +60,11 @@ function verifyExtractedText(text: string, selection: OpportunityCvSelection) {
 
   const skills = new Map(profile.skills.items.map((skill) => [skill.id, skill]))
   for (const id of selection.skillIds) {
-    const skill = skills.get(id)
-    if (!skill) throw new Error(`opportunity CV: unknown skill id "${id}"`)
-    requireText('la habilidad seleccionada', skill.name)
+    requireText('la habilidad seleccionada', skills.get(id)!.name)
   }
   const projects = new Map(profile.projects.map((project) => [project.id, project]))
   for (const id of selection.projectIds) {
-    const project = projects.get(id)
-    if (!project) throw new Error(`opportunity CV: unknown project id "${id}"`)
+    const project = projects.get(id)!
     requireText('el proyecto seleccionado', project.title)
     requireText('la descripción del proyecto', project.description)
   }
@@ -103,6 +108,7 @@ function main() {
 
     verifyExtractedText(run('pdftotext', [pdfPath, '-']).stdout, selection)
     copyFileSync(pdfPath, finalPdfPath)
+    chmodSync(finalPdfPath, 0o600)
     console.log(`CV generado: ${finalPdfPath} (1 página, texto verificado)`)
   } finally {
     rmSync(workDir, { recursive: true, force: true })

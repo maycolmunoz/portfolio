@@ -5,8 +5,8 @@ import { marked } from 'marked'
 import { IconArrowLeft, IconArrowRight } from '@tabler/icons-vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { getPost, sortedBlogPosts } from '@/features/blog'
-import { site } from '@/features/profile'
 import { formatDate } from '@/lib/date'
+import { blogPostPageMeta } from '@/lib/page-meta'
 
 const route = useRoute()
 const slug = computed(() => (typeof route.params.slug === 'string' ? route.params.slug : ''))
@@ -24,19 +24,7 @@ const nextPost = computed(() =>
   currentIndex.value > 0 ? sortedBlogPosts[currentIndex.value - 1] : undefined,
 )
 
-usePageMeta(
-  computed(() =>
-    post.value
-      ? `${post.value.meta.title} | Blog | ${site.name}`
-      : `Artículo no encontrado | ${site.name}`,
-  ),
-  computed(() => post.value?.meta.excerpt ?? 'La página que buscas no existe o fue movida.'),
-  {
-    path: computed(() => (post.value ? `blog/${post.value.meta.slug}` : undefined)),
-    noindex: computed(() => !post.value),
-    type: computed(() => (post.value ? 'article' : 'website')),
-  },
-)
+usePageMeta(computed(() => blogPostPageMeta(post.value?.meta)))
 </script>
 
 <template>

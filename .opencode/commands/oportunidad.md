@@ -21,6 +21,7 @@ Responde en español y sigue estas reglas en orden.
 3. **Carpeta privada**
    - Crea `.private/oportunidades/YYYY-MM-DD-<slug>/` con la fecha actual y un slug corto en kebab-case, solo con letras minúsculas, números y guiones (empresa y rol, o cliente y tema). Si ya existe, no sobreescribas: pregunta o usa un sufijo.
    - `.private/` está ignorado por git. Nunca copies estos archivos a `src/` ni a `public/` y nunca hagas commit con ellos.
+   - En Unix, crea `.private` con permisos de solo dueño (`mkdir -p -m 700 .private`) y ejecuta `chmod -R go-rwx .private` inmediatamente después de crear o modificar archivos dentro de `.private/`, sin esperar al cierre.
    - Guarda `brief.md` con el texto fuente completo y una cabecera con modo, URL si existe y fecha.
 
 4. **Evaluación (`analisis.md`)**

@@ -70,6 +70,18 @@ function escapeCsvField(value: string): string {
   return /[",\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value
 }
 
+const FORMULA_PREFIX_RE = /^[=+\-@\t\r]/
+
+function protectCsvCell(value: string): string {
+  return value.startsWith("'") || FORMULA_PREFIX_RE.test(value) ? `'${value}` : value
+}
+
+function restoreCsvCell(value: string): string {
+  if (value.startsWith("''")) return value.slice(1)
+  if (value.startsWith("'") && FORMULA_PREFIX_RE.test(value.slice(1))) return value.slice(1)
+  return value
+}
+
 function parseCsvRows(text: string): string[][] {
   const rows: string[][] = []
   let row: string[] = []
@@ -144,7 +156,7 @@ export function parseOpportunities(csv: string): Opportunity[] {
       )
     }
     const opportunity = Object.fromEntries(
-      COLUMNS.map((column, columnIndex) => [column.key, cells[columnIndex]!]),
+      COLUMNS.map((column, columnIndex) => [column.key, restoreCsvCell(cells[columnIndex]!)]),
     ) as unknown as Opportunity
     validateOpportunity(opportunity)
     return opportunity
@@ -163,7 +175,7 @@ export function parseOpportunities(csv: string): Opportunity[] {
 export function serializeOpportunities(rows: Opportunity[]): string {
   const lines = rows.map((row) => {
     validateOpportunity(row)
-    return COLUMNS.map((column) => escapeCsvField(row[column.key])).join(',')
+    return COLUMNS.map((column) => escapeCsvField(protectCsvCell(row[column.key]))).join(',')
   })
   return `${[COLUMNS.map((column) => column.header).join(','), ...lines].join('\n')}\n`
 }
@@ -216,7 +228,12 @@ export function formatFollowUpDate(row: Opportunity, today: string): string {
 }
 
 function sanitizeCell(value: string): string {
-  return value.replace(/\s+/g, ' ').trim() || '—'
+  return (
+    value
+      .replace(/\p{Cc}/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim() || '—'
+  )
 }
 
 export function formatOpportunitiesTable(

@@ -1,4 +1,12 @@
-import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  chmodSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -79,6 +87,17 @@ describe('opportunity-cv script', () => {
       },
     )
   })
+
+  it.skipIf(!hasPdfTools || process.platform === 'win32')(
+    'creates cv.pdf with owner-only permissions',
+    () => {
+      withOpportunityDir({ skillIds: ['laravel'], projectIds: [] }, (dir) => {
+        const result = runScript(dir)
+        expect(result.status, result.stderr).toBe(0)
+        expect(statSync(join(dir, 'cv.pdf')).mode & 0o777).toBe(0o600)
+      })
+    },
+  )
 
   it.skipIf(!hasPdfTools)('rejects a CV that exceeds one page without leaving cv.pdf', () => {
     const fakeBin = mkdtempSync(join(tmpdir(), 'opportunity-fake-bin-'))

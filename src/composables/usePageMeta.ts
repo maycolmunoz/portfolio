@@ -1,26 +1,14 @@
 import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 import { useHead } from '@unhead/vue'
-import { site } from '@/features/profile'
+import type { PageMeta } from '@/lib/page-meta'
 
-type PageType = 'website' | 'article'
-
-export function usePageMeta(
-  title: MaybeRefOrGetter<string>,
-  description: MaybeRefOrGetter<string>,
-  options?: {
-    path?: MaybeRefOrGetter<string | undefined>
-    noindex?: MaybeRefOrGetter<boolean>
-    type?: MaybeRefOrGetter<PageType>
-  },
-) {
-  const pageTitle = computed(() => toValue(title))
-  const pageDescription = computed(() => toValue(description))
-  const path = computed(() => toValue(options?.path))
-  const noindex = computed(() => toValue(options?.noindex) ?? false)
-  const type = computed(() => toValue(options?.type) ?? 'website')
-  const url = computed(() =>
-    path.value ? new URL(path.value, `${site.url}/`).href : `${site.url}/`,
-  )
+export function usePageMeta(meta: MaybeRefOrGetter<PageMeta>) {
+  const page = computed(() => toValue(meta))
+  const pageTitle = computed(() => page.value.title)
+  const pageDescription = computed(() => page.value.description)
+  const noindex = computed(() => page.value.noindex)
+  const type = computed(() => page.value.type)
+  const url = computed(() => page.value.url)
 
   useHead({
     title: pageTitle,

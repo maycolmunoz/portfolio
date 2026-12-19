@@ -14,6 +14,7 @@ export interface ParsedPost {
 }
 
 const FIELDS = ['title', 'date', 'tags', 'excerpt'] as const
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 function requireField(fields: Map<string, string>, slug: string, key: string): string {
   const value = fields.get(key)
@@ -23,6 +24,7 @@ function requireField(fields: Map<string, string>, slug: string, key: string): s
 
 // Strict `key: value` frontmatter (no YAML): one line per field, tags comma-separated.
 export function parsePost(slug: string, raw: string): ParsedPost {
+  if (!SLUG_RE.test(slug)) throw new Error(`${slug}: invalid slug`)
   const lines = raw.split(/\r?\n/)
   if (lines[0] !== '---') throw new Error(`${slug}: missing frontmatter`)
 

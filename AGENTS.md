@@ -22,10 +22,10 @@ Vue 3 + Vite + TypeScript portfolio SPA. Deployed on Netlify.
 - Route components live in `src/views`; components used only by the home live in `src/components/home`; shared UI components live in `src/components/ui`. Tests live in `tests/`, grouped by domain.
 - Tailwind CSS 4 via `@tailwindcss/vite`; config is CSS-first in `src/assets/main.css`, which imports tokens, base, components and blog styles (no `tailwind.config`).
 - Dark mode: `src/composables/useTheme.ts` toggles the `.dark` class on `document.documentElement`; `src/assets/tokens.css` inverts the `--color-*` tokens under `.dark`, so every utility follows automatically. Use semantic tokens (e.g. `bg-paper-white`, `text-carbon`), not `dark:` variants (Tailwind v4 has no `@custom-variant dark`; `dark:` follows the OS preference and ignores the toggle).
-- SEO/meta via `@unhead/vue` — use `src/composables/usePageMeta.ts` in views (accepts refs/getters). Site metadata is derived from `src/features/profile/profile.json` in `src/features/profile/data.ts`; the static head and JSON-LD values in `index.html` are injected from it by `vite/plugins/html-meta.ts`.
+- SEO/meta via `@unhead/vue` — `src/lib/page-meta.ts` builds page metadata; use `src/composables/usePageMeta.ts` in views (accepts a `PageMeta` ref/getter). Site metadata is derived from `src/features/profile/profile.json` in `src/features/profile/data.ts`; the static head and JSON-LD values in `index.html` are injected from it by `vite/plugins/html-meta.ts`.
 - `sitemap.xml` and `robots.txt` are generated at build time from the frontmatter of `src/features/blog/posts/*.md` (plugin in `vite/plugins/sitemap.ts`); the build fails if a post's frontmatter is missing or invalid. Don't edit them by hand.
-- Per-route static head for non-JS crawlers requires prerender/SSG, which is not implemented; the SPA updates head tags in the browser.
-- Router uses `createWebHistory`; Netlify SPA fallback lives in `public/_redirects` (`/* /index.html 200`).
+- `vite/plugins/prerender.ts` emits `blog.html`, one `blog/<slug>.html` per post, `404.html` and `_redirects` from the built index using the same page metadata. Known routes get per-route static head for non-JS crawlers; the SPA still updates head tags in the browser.
+- Router uses `createWebHistory`; Netlify serves the generated `.html` files and uses `404.html` for unknown paths (no catch-all rewrite).
 - Private opportunity tooling: `scripts/tracker.ts` (model, CSV, validation, sort, table), `scripts/opportunity-cv.ts`, `scripts/opportunity-track.ts`, and OpenCode commands in `.opencode/commands/oportunidad.md` and `.opencode/commands/entrevista.md`.
 
 ## Content gotchas

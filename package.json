@@ -10,7 +10,7 @@
     "type-check": "vue-tsc --build",
     "lint": "oxlint && eslint . --cache",
     "lint:fix": "oxlint --fix && eslint . --fix --cache",
-    "test": "TZ=America/Bogota vitest run",
+    "test": "vitest run",
     "cv": "node scripts/generate-cv.ts",
     "opportunity:cv": "node scripts/opportunity-cv.ts",
     "opportunity:track": "node scripts/opportunity-track.ts",

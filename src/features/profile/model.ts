@@ -198,7 +198,7 @@ export function avatarUrl(profile: Profile, size: number): string {
 
 /** Base URL without a trailing slash, so callers can append `/` safely. */
 export function siteUrl(profile: Profile): string {
-  return profile.site.url.replace(/\/$/, '')
+  return profile.site.url.replace(/\/+$/, '')
 }
 
 export function deriveSiteMeta(profile: Profile): SiteMeta {

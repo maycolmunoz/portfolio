@@ -87,4 +87,4 @@ Las instrucciones para agentes y las particularidades del contenido están en `A
 
 ## Deploy
 
-Netlify ejecuta `pnpm run build` y publica `dist/`. El fallback de la SPA está en `public/_redirects`; el sitemap y `robots.txt` se generan en el build.
+Netlify ejecuta `pnpm run build` y publica `dist/`. El build genera HTML estático por ruta para el blog (`blog.html`, `blog/<slug>.html`, `404.html`) y las reglas de `_redirects`; el sitemap y `robots.txt` también se generan en el build.

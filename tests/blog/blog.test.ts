@@ -48,6 +48,14 @@ describe('parsePost', () => {
       parsePost('x', frontmatter('title: T\ndate: 2026-01-02\ntags: ,\nexcerpt: E')),
     ).toThrow('tags')
   })
+
+  it('rejects slugs that break URLs', () => {
+    for (const slug of ['c#-basico', 'que?', 'Con Espacios', 'MAYUS']) {
+      expect(() =>
+        parsePost(slug, frontmatter('title: T\ndate: 2026-01-02\ntags: a\nexcerpt: E')),
+      ).toThrow(/slug/i)
+    }
+  })
 })
 
 describe('blog posts', () => {

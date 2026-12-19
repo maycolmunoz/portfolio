@@ -3,12 +3,10 @@ import { RouterLink } from 'vue-router'
 import { IconArticle, IconArrowRight } from '@tabler/icons-vue'
 import { usePageMeta } from '@/composables/usePageMeta'
 import { sortedBlogPosts } from '@/features/blog'
-import { site } from '@/features/profile'
 import { formatDate } from '@/lib/date'
+import { blogPageMeta } from '@/lib/page-meta'
 
-usePageMeta(`Blog | ${site.name}`, 'Artículos sobre Laravel, Vue, Linux y desarrollo web.', {
-  path: 'blog',
-})
+usePageMeta(blogPageMeta())
 </script>
 
 <template>

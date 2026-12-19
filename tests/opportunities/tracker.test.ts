@@ -52,6 +52,26 @@ describe('opportunity tracker CSV', () => {
     expect(parseOpportunities(serializeOpportunities(rows))).toEqual(rows)
   })
 
+  it('escapes spreadsheet formula prefixes while preserving values', () => {
+    const rows = [
+      makeOpportunity({
+        id: 'formula',
+        organization: '=HYPERLINK("http://evil.test")',
+        role: '+1',
+        nextStep: '-2',
+        contact: '@cmd',
+        outcome: "'=literal",
+      }),
+    ]
+    const csv = serializeOpportunities(rows)
+
+    expect(parseOpportunities(csv)).toEqual(rows)
+    expect(csv).toContain("'=HYPERLINK")
+    expect(csv).toContain("'+1")
+    expect(csv).toContain("'-2")
+    expect(csv).toContain("'@cmd")
+  })
+
   it('accepts an empty file and a header-only file as an empty tracker', () => {
     expect(parseOpportunities('')).toEqual([])
     expect(parseOpportunities(serializeOpportunities([]))).toEqual([])
@@ -223,5 +243,16 @@ describe('opportunity tracker views', () => {
 
     expect(table).toContain('Línea 1 Línea 2')
     expect(table.split('\n').some((line) => line.includes('multiline'))).toBe(true)
+  })
+
+  it('removes terminal control characters from rendered cells', () => {
+    const table = formatOpportunitiesTable(
+      [makeOpportunity({ id: 'control', nextStep: 'ok\u001b[31mRED\u0007' })],
+      '2026-12-16',
+    )
+
+    expect(table).not.toContain('\u001b')
+    expect(table).not.toContain('\u0007')
+    expect(table).toContain('ok [31mRED')
   })
 })

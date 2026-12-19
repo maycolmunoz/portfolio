@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { site } from '@/features/profile'
+import { notFoundPageMeta } from '@/lib/page-meta'
 
-usePageMeta(`Página no encontrada | ${site.name}`, 'La página que buscas no existe o fue movida.', {
-  noindex: true,
-})
+usePageMeta(notFoundPageMeta())
 </script>
 
 <template>

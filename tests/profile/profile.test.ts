@@ -66,10 +66,12 @@ describe('profile', () => {
     expect(site.knowsAbout).toEqual(profile.skills.items.map((skill) => skill.name))
   })
 
-  it('normalizes a trailing slash in the site URL', () => {
-    const withSlash = structuredClone(profile)
-    withSlash.site.url = `${profile.site.url}/`
-    expect(deriveSiteMeta(withSlash).url).toBe(profile.site.url)
+  it('normalizes trailing slashes in the site URL', () => {
+    for (const suffix of ['/', '//']) {
+      const withSlash = structuredClone(profile)
+      withSlash.site.url = `${profile.site.url}${suffix}`
+      expect(deriveSiteMeta(withSlash).url).toBe(profile.site.url)
+    }
   })
 
   it('calculates experience from structured dates', () => {

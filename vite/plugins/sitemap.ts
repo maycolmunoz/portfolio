@@ -3,13 +3,19 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import type { Plugin } from 'vite'
-import { parsePost } from '../../src/features/blog/frontmatter'
+import { parsePost, type ParsedPost } from '../../src/features/blog/frontmatter'
 import { site } from '../../src/features/profile/data'
 
 const blogDir = fileURLToPath(new URL('../../src/features/blog/posts', import.meta.url))
 
 const escapeXml = (value: string) =>
   value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+
+export function loadBlogPosts(): ParsedPost[] {
+  return readdirSync(blogDir)
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => parsePost(file.slice(0, -3), readFileSync(join(blogDir, file), 'utf8')))
+}
 
 export function renderSitemap(paths: string[], siteUrl: string): string {
   const urls = paths
@@ -27,12 +33,8 @@ export function sitemap(): Plugin {
     name: 'sitemap',
     apply: 'build',
     generateBundle() {
-      const slugs = readdirSync(blogDir)
-        .filter((file) => file.endsWith('.md'))
-        .map(
-          (file) =>
-            parsePost(file.slice(0, -3), readFileSync(join(blogDir, file), 'utf8')).meta.slug,
-        )
+      const slugs = loadBlogPosts()
+        .map((post) => post.meta.slug)
         .sort()
 
       this.emitFile({

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { contacts, site } from '@/features/profile'
+import { homePageMeta } from '@/lib/page-meta'
+import { contacts } from '@/features/profile'
 import { IconArrowUpRight, IconFileCvFilled } from '@tabler/icons-vue'
 import AboutMe from '@/components/home/AboutMe.vue'
 import Stack from '@/components/home/Stack.vue'
@@ -11,7 +12,7 @@ import Experience from '@/components/home/Experience.vue'
 
 defineOptions({ name: 'home' })
 
-usePageMeta(site.title, site.description)
+usePageMeta(homePageMeta())
 
 const tabs = [
   { id: 'projects', label: 'Proyectos', component: Projects },
